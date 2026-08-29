@@ -709,3 +709,33 @@ html:not([data-resolved-theme="dark"]) .radar-card {
 .wmts-player { padding-top:14px; }
 @media(max-width:760px){.storm-radar-map{height:480px}.wmts-player{grid-template-columns:auto auto auto 1fr}.radar-time{grid-column:1/-1;text-align:left}.radar-legend-head{align-items:flex-start;flex-direction:column;gap:2px}}
 @media(max-width:480px){.storm-radar-map{height:400px}}
+
+
+/* WMTS radar polish */
+.wmts-radar-card .radar-layer-tabs {
+  position:relative;
+  z-index:2;
+  padding:16px;
+  margin:0;
+  border-bottom:1px solid var(--border);
+  background:var(--surface);
+}
+.wmts-radar-card .storm-radar-map {
+  width:calc(100% - 32px);
+  margin:14px 16px 0;
+  border:1px solid #a8b0b7;
+  border-radius:12px;
+  overflow:hidden;
+  background:#eef0f2;
+}
+html[data-resolved-theme="dark"] .wmts-radar-card .storm-radar-map {
+  background:#eef0f2;
+  border-color:#a8b0b7;
+}
+html[data-resolved-theme="dark"] .storm-radar-map .leaflet-control-attribution,
+html[data-resolved-theme="dark"] .storm-radar-map .leaflet-control-zoom a {
+  color:#1d1f21;
+}
+@media(max-width:480px){
+  .wmts-radar-card .storm-radar-map { width:calc(100% - 20px); margin:10px 10px 0; }
+}

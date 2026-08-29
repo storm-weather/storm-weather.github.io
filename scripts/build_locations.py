@@ -2,8 +2,9 @@
 from pathlib import Path
 import csv, json, re, sys, urllib.request
 ROOT=Path(__file__).resolve().parents[1]
-SOURCE_URL='https://raw.githubusercontent.com/schappim/australian-postcodes/master/australian-postcodes-2026-05-27.csv'
-CSV_PATH=ROOT/'data/australian-postcodes-2026-05-27.csv'
+SOURCE_URL='https://raw.githubusercontent.com/schappim/australian-postcodes/master/australian-postcodes.csv'
+FULL_CSV_PATH=ROOT/'data/australian-postcodes.csv'
+DATED_CSV_PATH=ROOT/'data/australian-postcodes-2026-05-27.csv'
 SEED_PATH=ROOT/'data/locations.seed.json'
 
 STATE_CENTRES={
@@ -313,19 +314,37 @@ def titlecase(s):
 def load_rows():
     if '--refresh' in sys.argv:
         try:
-            CSV_PATH.parent.mkdir(parents=True,exist_ok=True)
-            urllib.request.urlretrieve(SOURCE_URL, CSV_PATH)
+            FULL_CSV_PATH.parent.mkdir(parents=True,exist_ok=True)
+            urllib.request.urlretrieve(SOURCE_URL, FULL_CSV_PATH)
         except Exception as e:
             print(f'warning: could not refresh locality source: {e}', file=sys.stderr)
     rows=[]
-    if CSV_PATH.exists() and CSV_PATH.stat().st_size>1000:
-        with CSV_PATH.open(newline='',encoding='utf-8-sig') as f:
-            for r in csv.DictReader(f):
+    csv_path=FULL_CSV_PATH if FULL_CSV_PATH.exists() and FULL_CSV_PATH.stat().st_size>1000 else DATED_CSV_PATH
+    if csv_path.exists() and csv_path.stat().st_size>1000:
+        with csv_path.open(newline='',encoding='utf-8-sig') as f:
+            for raw in csv.DictReader(f):
+                r={str(k).lower():v for k,v in raw.items()}
                 if r.get('category') and r['category']!='Delivery Area': continue
-                rows.append({'name':titlecase(r['suburb'].strip()),'state':r['state'].strip(),'postcode':r['postcode'].zfill(4),'lat':None,'lon':None,'source':'australian-postcodes-2026-05-27'})
+                lat_raw=(r.get('lat') or '').strip(); lon_raw=(r.get('lon') or r.get('lan') or '').strip()
+                try: lat=float(lat_raw) if lat_raw and float(lat_raw)!=0 else None
+                except ValueError: lat=None
+                try: lon=float(lon_raw) if lon_raw and float(lon_raw)!=0 else None
+                except ValueError: lon=None
+                rows.append({'name':titlecase(r['suburb'].strip()),'state':r['state'].strip(),'postcode':r['postcode'].zfill(4),'lat':lat,'lon':lon,'source':csv_path.name})
     else:
         for name,state,postcode,lat,lon in json.loads(SEED_PATH.read_text()):
             rows.append({'name':name,'state':state,'postcode':postcode,'lat':lat,'lon':lon,'source':'seed-fallback'})
+    # Backfill well-known centres when the dated snapshot has no coordinates.
+    centre_lookup={}
+    for state, centres in STATE_CENTRES.items():
+        aliases=STATE_CENTRE_ALIASES.get(state,{})
+        for display,lat,lon in centres:
+            centre_lookup[(state,display.casefold())]=(lat,lon)
+            centre_lookup[(state,aliases.get(display,display).casefold())]=(lat,lon)
+    for row in rows:
+        if row.get('lat') is None or row.get('lon') is None:
+            coords=centre_lookup.get((row['state'],row['name'].casefold()))
+            if coords: row['lat'],row['lon']=coords
     # dedupe exact postcode/name/state, stable
     seen=set(); out=[]
     for r in rows:
