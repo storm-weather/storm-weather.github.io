@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head><meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="color-scheme" content="light dark">
+      <meta name="description" content="Fast, clear Australian weather forecasts and observations.">
+      <title>Starred locations | Storm</title>
+      <script>
+      (function(){try{var s=localStorage.getItem('storm-theme')||'system';var d=document.documentElement;d.dataset.theme=s;if(s==='system'){d.dataset.resolvedTheme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}else{d.dataset.resolvedTheme=s}}catch(e){}})();
+      </script>
+      <link rel="stylesheet" href="../assets/css/style.css"></head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to weather</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../" aria-label="Storm home"><span class="brand-mark" aria-hidden="true">S</span><span>Storm</span></a>
+      <div class="global-search" data-location-search>
+        <label class="sr-only" for="storm-search">Search Australian locations or postcodes</label>
+        <div class="search-box"><span aria-hidden="true">⌕</span><input id="storm-search" type="search" autocomplete="off" placeholder="Search town, suburb or postcode" aria-autocomplete="list" aria-controls="storm-search-results" aria-expanded="false"><kbd>/</kbd></div>
+        <div id="storm-search-results" class="search-results" role="listbox" hidden></div>
+      </div>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="../">Australia</a>
+        <a href="./index.html">Starred</a>
+        <details class="desktop-states">
+          <summary>States <span aria-hidden="true">⌄</span></summary>
+          <div class="desktop-states-menu">
+            <a href="../weather/nsw/index.html">New South Wales</a>
+            <a href="../weather/vic/index.html">Victoria</a>
+            <a href="../weather/qld/index.html">Queensland</a>
+            <a href="../weather/wa/index.html">Western Australia</a>
+            <a href="../weather/sa/index.html">South Australia</a>
+            <a href="../weather/tas/index.html">Tasmania</a>
+            <a href="../weather/nt/index.html">Northern Territory</a>
+            <a href="../weather/act/index.html">Australian Capital Territory</a>
+          </div>
+        </details>
+      </nav>
+      <div class="header-actions">
+        <div class="theme-switcher" role="group" aria-label="Appearance">
+          <button type="button" data-theme-choice="system" title="Use system appearance">Auto</button><button type="button" data-theme-choice="light" title="Use light appearance">☀</button><button type="button" data-theme-choice="dark" title="Use dark appearance">☾</button>
+        </div>
+        <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-menu" class="mobile-menu" hidden>
+    <div class="mobile-menu-inner">
+      <div class="mobile-search-slot"></div>
+      <nav aria-label="Mobile primary">
+        <a class="mobile-top-link" href="./index.html">Starred locations</a>
+        <details><summary><span>States & territories</span><span class="disclosure" aria-hidden="true">⌄</span></summary><div class="mobile-links state-links"><a href="../weather/nsw/index.html">New South Wales</a><a href="../weather/vic/index.html">Victoria</a><a href="../weather/qld/index.html">Queensland</a><a href="../weather/wa/index.html">Western Australia</a><a href="../weather/sa/index.html">South Australia</a><a href="../weather/tas/index.html">Tasmania</a><a href="../weather/nt/index.html">Northern Territory</a><a href="../weather/act/index.html">Australian Capital Territory</a></div></details>
+      </nav>
+    </div>
+  </div>
+  <div id="main-content"><main class="weather-app favourites-page" data-favourites-page>
+                         <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Storm</a><span>/</span><span aria-current="page">Starred locations</span></nav>
+                         <section class="state-heading"><p class="eyebrow">Your weather</p><h1>Starred locations</h1></section>
+                         <div class="favourites-grid" data-favourites-list aria-live="polite"></div>
+                         </main></div>
+  <footer class="site-footer"><div><strong>Storm</strong><span>Australian weather, clearly.</span></div></footer>
+  <script src="../assets/js/script.js" defer></script>
+</body>
+</html>
