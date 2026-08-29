@@ -67,6 +67,16 @@ check('@pathto(\'weather/tas/index\')' in (ROOT/'content/weather/tas/devonport-7
 check((ROOT/'content/starred/index.html').exists(),'starred locations page missing')
 for token in ('BOM_RADAR','BOM_WARNINGS','initFavouritesPage','initDesktopStates'):
     check(token in source_js,f'{token} regression')
+check('const BOM_RADAR={' in source_js and "VIC:{id:'02'" in source_js,'radar configuration missing')
+check('const BOM_WARNINGS={' in source_js and 'warnings_vic.xml' in source_js,'warnings configuration missing')
+check('h.rainMm?`' not in source_js and '${h.rainMm} mm</span>' in source_js,'12-hour rain metric changes meaning')
+check('.page-jump [data-page-total]' in source_css,'page total spacing fix missing')
+check('.weather-summary { margin-left:auto; margin-right:auto;' in source_css,'weather summary centring missing')
+check('.view-heading,.observation-summary,.forecast-days,.table-card,.radar-card,.warning-list { margin-left:auto; margin-right:auto;' in source_css,'secondary view centring missing')
+qld_state=(ROOT/'content/weather/qld/index.html').read_text()
+check('>Brisbane</text>' in qld_state,'Brisbane missing from Queensland map')
+check('>Gold Coast</text>' in qld_state,'Gold Coast missing from Queensland map')
+check('--border: #c2c8cd;' in source_css,'light-mode border contrast regression')
 
 if fail:
     print('\n'.join('FAIL: '+x for x in fail)); sys.exit(1)

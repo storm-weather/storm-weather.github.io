@@ -15,7 +15,9 @@ STATE_CENTRES={
 'TAS':[('Hobart',-42.8821,147.3272),('Launceston',-41.4332,147.1441),('Devonport',-41.1806,146.3464),('Burnie',-41.0521,145.9069),('Ulverstone',-41.1603,146.1825),('Queenstown',-42.0805,145.5565),('St Helens',-41.3200,148.2500)],
 'NT':[('Darwin',-12.4634,130.8456),('Palmerston',-12.4860,130.9833),('Katherine',-14.4652,132.2635),('Tennant Creek',-19.6497,134.1914),('Alice Springs',-23.6980,133.8807),('Nhulunbuy',-12.1825,136.7817)],
 'ACT':[('Canberra',-35.2809,149.1300),('Belconnen',-35.2386,149.0669),('Gungahlin',-35.1859,149.1310),('Tuggeranong',-35.4244,149.0888)]}
+STATE_CENTRE_ALIASES={'QLD':{'Brisbane':'Brisbane City','Gold Coast':'Surfers Paradise'}}
 STATE_LABELS={
+'QLD':{'Brisbane':(-12,-10),'Gold Coast':(-12,18),'Toowoomba':(-12,6)},
 'TAS':{'Burnie':(10,-8),'Ulverstone':(10,17),'Devonport':(10,-12),'Launceston':(10,5),'St Helens':(10,5),'Queenstown':(10,5),'Hobart':(10,5)},
 'NT':{'Darwin':(10,-8),'Palmerston':(10,17),'Katherine':(10,5),'Tennant Creek':(10,5),'Alice Springs':(10,5),'Nhulunbuy':(10,5)}
 }
@@ -351,9 +353,10 @@ def state_page(state, items):
     for r in items: by_name.setdefault(r['name'].casefold(),r)
     centres=[]
     for name,lat,lon in STATE_CENTRES.get(state,[]):
-        r=by_name.get(name.casefold())
+        lookup=STATE_CENTRE_ALIASES.get(state,{}).get(name,name)
+        r=by_name.get(lookup.casefold())
         if not r:
-            candidates=[x for x in items if x['name'].casefold().startswith(name.casefold())]
+            candidates=[x for x in items if x['name'].casefold().startswith(lookup.casefold())]
             if candidates: r=min(candidates,key=lambda x: abs((x.get('lat') or lat)-lat)+abs((x.get('lon') or lon)-lon))
         if r: centres.append((name,lat,lon,r['url']))
     shape=STATE_SHAPES[state]
