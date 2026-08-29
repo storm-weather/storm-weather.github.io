@@ -280,9 +280,17 @@ STATE_SHAPES={'WA': [(125.08818, -32.72931),
          (141.60435, -38.30723),
          (141.0, -38.12509),
          (141.0, -34.0),
-         (143.5, -34.7),
-         (145.2, -35.2),
-         (146.5, -35.8),
+         (141.45, -34.12),
+         (142.15, -34.08),
+         (142.65, -34.18),
+         (143.15, -34.42),
+         (143.65, -34.85),
+         (144.15, -35.12),
+         (144.75, -35.36),
+         (145.25, -35.62),
+         (145.85, -35.86),
+         (146.45, -36.02),
+         (147.05, -36.08),
          (147.7, -36.0),
          (149.0, -36.0),
          (149.86108, -37.50689)],
@@ -335,14 +343,15 @@ def page(r):
     <div><p class="eyebrow">{r['state']} {r['postcode']}</p><h1>{r['name']} weather</h1><p class="location-subtitle">Current conditions, today at a glance and the next seven days.</p></div>
     <button class="icon-button favourite-button" type="button" data-favourite aria-label="Add {r['name']} to favourites"><span aria-hidden="true">☆</span></button>
   </section>
-  <div class="view-tabs" role="navigation" aria-label="{r['name']} weather views">
-    <button class="view-tab is-active" data-view="today" aria-current="page">Today</button>
-    <button class="view-tab" data-view="forecast">Forecast</button>
-    <button class="view-tab" data-view="radar">Radar</button>
-    <button class="view-tab" data-view="observations">Observations</button>
-    <button class="view-tab" data-view="warnings">Warnings</button>
+  <div class="view-tabs" role="tablist" aria-label="{r['name']} weather views">
+    <button class="view-tab is-active" role="tab" aria-controls="weather-view" data-view="today" aria-selected="true" tabindex="0">Today</button>
+    <button class="view-tab" role="tab" aria-controls="weather-view" data-view="forecast" aria-selected="false" tabindex="-1">Forecast</button>
+    <button class="view-tab" role="tab" aria-controls="weather-view" data-view="radar" aria-selected="false" tabindex="-1">Radar</button>
+    <button class="view-tab" role="tab" aria-controls="weather-view" data-view="observations" aria-selected="false" tabindex="-1">Observations</button>
+    <button class="view-tab" role="tab" aria-controls="weather-view" data-view="warnings" aria-selected="false" tabindex="-1">Warnings</button>
+    <button class="view-tab" role="tab" aria-controls="weather-view" data-view="more" aria-selected="false" tabindex="-1">More</button>
   </div>
-  <section id="weather-view" class="weather-view" aria-live="polite">
+  <section id="weather-view" class="weather-view" role="tabpanel" tabindex="-1" aria-live="polite">
     <div class="weather-loading"><span class="loading-pulse"></span><div><strong>Loading {r['name']} weather</strong><span>Preparing the latest forecast.</span></div></div>
   </section>
   <noscript><div class="notice-card">Storm needs JavaScript to load live weather. This page still provides a stable link for {r['name']}, {r['state']} {r['postcode']}.</div></noscript>
@@ -378,7 +387,8 @@ def state_page(state, items):
     dot_parts=[]
     for name,lat,lon,url in centres:
         x,y=xy(lat,lon); dx,dy=STATE_LABELS.get(state,{}).get(name,(9,4)); anchor='end' if dx<0 else 'start'
-        dot_parts.append(f'<a class="state-map-place" href="@pathto(\'{url.strip("/")}/index\')"><circle cx="{x:.1f}" cy="{y:.1f}" r="6"/><text x="{x+dx:.1f}" y="{y+dy:.1f}" text-anchor="{anchor}">{name}</text></a>')
+        location_id='/'.join(url.strip('/').split('/')[1:]).replace('/','-')
+        dot_parts.append(f'<a class="state-map-place" data-location-id="{location_id}" data-location-name="{name}" href="@pathto(\'{url.strip("/")}/index\')"><circle cx="{x:.1f}" cy="{y:.1f}" r="6"/><text x="{x+dx:.1f}" y="{y+dy:.1f}" text-anchor="{anchor}">{name}</text></a>')
     dots=''.join(dot_parts)
     featured=''.join(f'<a class="state-featured-place" href="@pathto(\'{url.strip("/")}/index\')"><strong>{name}</strong><span>Weather →</span></a>' for name,lat,lon,url in centres)
     return f"""<main class=\"weather-app state-index\" data-state-index=\"{state}\"><nav class=\"breadcrumbs\" aria-label=\"Breadcrumb\"><a href=\"@pathto('/')\">Storm</a><span>/</span><span aria-current=\"page\">{STATE_NAMES[state]}</span></nav><section class=\"state-heading\"><p class=\"eyebrow\">{state}</p><h1>{STATE_NAMES[state]} weather</h1></section><section class=\"state-overview-grid\"><div class=\"state-map-card\"><div class=\"state-map-title\"><h2>{STATE_NAMES[state]} at a glance</h2><span>Major centres</span></div><svg class=\"state-map\" viewBox=\"0 0 700 460\" role=\"img\" aria-label=\"Major weather locations across {STATE_NAMES[state]}\">{state_shape}{dots}</svg></div><div class=\"state-featured\"><h2>Major places</h2>{featured}</div></section><section class=\"state-all\"><div class=\"section-heading\"><div><p class=\"eyebrow\">All locations</p><h2>Browse by locality</h2></div><p>{len(items):,} localities and postcodes</p></div><div class=\"location-list paged-location-list\" data-state-localities aria-live=\"polite\"></div><div class=\"location-pagination\" data-state-pagination hidden><button type=\"button\" data-page-prev>← Previous</button><label class=\"page-jump\">Page <input type=\"number\" min=\"1\" step=\"1\" inputmode=\"numeric\" data-page-input aria-label=\"Go to locality page\"> <span data-page-total></span></label><button type=\"button\" data-page-next>Next →</button></div></section></main>"""
