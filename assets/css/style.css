@@ -573,3 +573,116 @@ html:not([data-resolved-theme="dark"]) .radar-card {
   .radar-layer-tabs { display:grid; grid-template-columns:1fr 1fr; }
   .bom-radar-loop { min-height:500px; }
 }
+
+
+/* Native radar, specialist weather and accessibility depth */
+.native-radar-card { width:min(100%,860px); overflow:hidden; }
+.radar-stage {
+  position:relative;
+  display:grid;
+  place-items:center;
+  min-height:520px;
+  margin:14px 16px 0;
+  overflow:hidden;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:#111;
+}
+.radar-frame {
+  display:block;
+  max-width:100%;
+  max-height:680px;
+  width:auto;
+  height:auto;
+}
+.radar-frame-loading {
+  position:absolute;
+  inset:auto 16px 16px;
+  width:max-content;
+  max-width:calc(100% - 32px);
+  padding:8px 11px;
+  border-radius:8px;
+  background:rgba(0,0,0,.72);
+  color:#fff;
+  font-size:.78rem;
+}
+.radar-player {
+  display:grid;
+  grid-template-columns:auto auto auto minmax(120px,1fr) auto;
+  align-items:center;
+  gap:8px;
+  padding:12px 16px;
+}
+.radar-control {
+  min-height:40px;
+  min-width:42px;
+  padding:7px 10px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:var(--surface-2);
+  cursor:pointer;
+}
+.radar-control:hover,.radar-control:focus-visible { border-color:var(--rain); }
+.radar-scrubber { width:100%; accent-color:var(--rain); }
+.radar-time { min-width:76px; text-align:right; color:var(--muted); font-size:.78rem; }
+.state-map-place { cursor:pointer; }
+.state-map-place .state-weather-marker,
+.state-map-place .map-weather-glyph,
+.map-city .map-weather-glyph { pointer-events:auto; cursor:pointer; }
+.state-map-place:focus-visible .map-weather-glyph,
+.map-city:focus-visible .map-weather-glyph { outline:none; filter:drop-shadow(0 0 3px var(--accent)); }
+.specialist-grid {
+  width:min(100%,1030px);
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.specialist-card {
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:14px;
+  min-width:0;
+  padding:18px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:var(--surface);
+}
+.specialist-card h3 { margin:0 0 6px; font-size:1rem; }
+.specialist-card p { margin:0 0 9px; color:var(--muted); line-height:1.45; font-size:.86rem; }
+.specialist-icon { font-size:1.5rem; line-height:1; }
+.safety-depth-card {
+  width:min(100%,760px);
+  margin:18px auto 0;
+  padding:20px;
+  border:1px solid color-mix(in srgb,var(--warn) 48%,var(--border));
+  border-radius:14px;
+  background:color-mix(in srgb,var(--warn) 6%,var(--surface));
+}
+.safety-depth-card h3 { margin:0 0 7px; }
+.safety-depth-card p:not(.eyebrow) { color:var(--muted); line-height:1.5; }
+:focus-visible {
+  outline:3px solid color-mix(in srgb,var(--accent) 78%,white);
+  outline-offset:3px;
+}
+.view-tab:focus-visible,.radar-layer:focus-visible,.radar-control:focus-visible {
+  outline-offset:1px;
+}
+.warning-card .warning-meta { flex-wrap:wrap; }
+@media(max-width:760px){
+  .radar-stage { min-height:380px; margin:12px 12px 0; }
+  .radar-player { grid-template-columns:auto auto auto 1fr; }
+  .radar-time { grid-column:1/-1; text-align:left; min-width:0; }
+  .specialist-grid { grid-template-columns:1fr; }
+}
+@media(max-width:480px){
+  .radar-stage { min-height:300px; }
+  .radar-player { grid-template-columns:repeat(3,auto); }
+  .radar-scrubber { grid-column:1/-1; }
+}
+@media(prefers-reduced-motion:reduce){
+  .radar-frame { transition:none!important; }
+}
+
+.warning-actions { display:flex; flex-wrap:wrap; gap:14px; margin-top:10px; }
+.warning-card[role="alert"] { border-left:4px solid var(--warn); }

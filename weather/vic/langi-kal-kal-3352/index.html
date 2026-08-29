@@ -59,14 +59,15 @@
                              <div><p class="eyebrow">VIC 3352</p><h1>Langi Kal Kal weather</h1><p class="location-subtitle">Current conditions, today at a glance and the next seven days.</p></div>
                              <button class="icon-button favourite-button" type="button" data-favourite aria-label="Add Langi Kal Kal to favourites"><span aria-hidden="true">☆</span></button>
                            </section>
-                           <div class="view-tabs" role="navigation" aria-label="Langi Kal Kal weather views">
-                             <button class="view-tab is-active" data-view="today" aria-current="page">Today</button>
-                             <button class="view-tab" data-view="forecast">Forecast</button>
-                             <button class="view-tab" data-view="radar">Radar</button>
-                             <button class="view-tab" data-view="observations">Observations</button>
-                             <button class="view-tab" data-view="warnings">Warnings</button>
+                           <div class="view-tabs" role="tablist" aria-label="Langi Kal Kal weather views">
+                             <button class="view-tab is-active" role="tab" aria-controls="weather-view" data-view="today" aria-selected="true" tabindex="0">Today</button>
+                             <button class="view-tab" role="tab" aria-controls="weather-view" data-view="forecast" aria-selected="false" tabindex="-1">Forecast</button>
+                             <button class="view-tab" role="tab" aria-controls="weather-view" data-view="radar" aria-selected="false" tabindex="-1">Radar</button>
+                             <button class="view-tab" role="tab" aria-controls="weather-view" data-view="observations" aria-selected="false" tabindex="-1">Observations</button>
+                             <button class="view-tab" role="tab" aria-controls="weather-view" data-view="warnings" aria-selected="false" tabindex="-1">Warnings</button>
+                             <button class="view-tab" role="tab" aria-controls="weather-view" data-view="more" aria-selected="false" tabindex="-1">More</button>
                            </div>
-                           <section id="weather-view" class="weather-view" aria-live="polite">
+                           <section id="weather-view" class="weather-view" role="tabpanel" tabindex="-1" aria-live="polite">
                              <div class="weather-loading"><span class="loading-pulse"></span><div><strong>Loading Langi Kal Kal weather</strong><span>Preparing the latest forecast.</span></div></div>
                            </section>
                            <noscript><div class="notice-card">Storm needs JavaScript to load live weather. This page still provides a stable link for Langi Kal Kal, VIC 3352.</div></noscript>
