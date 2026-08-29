@@ -625,42 +625,13 @@ html:not([data-resolved-theme="dark"]) .radar-card {
 .radar-control:hover,.radar-control:focus-visible { border-color:var(--rain); }
 .radar-scrubber { width:100%; accent-color:var(--rain); }
 .radar-time { min-width:76px; text-align:right; color:var(--muted); font-size:.78rem; }
-.state-map-place { cursor:pointer; }
+.state-map-place { cursor:default; }
 .state-map-place .state-weather-marker,
-.state-map-place .map-weather-glyph,
-.map-city .map-weather-glyph { pointer-events:auto; cursor:pointer; }
-.state-map-place:focus-visible .map-weather-glyph,
+.state-map-place .map-weather-glyph { pointer-events:none; cursor:default; }
+.map-city .map-weather-glyph { pointer-events:none; }
+.state-map-name-link:focus-visible text,
 .map-city:focus-visible .map-weather-glyph { outline:none; filter:drop-shadow(0 0 3px var(--accent)); }
-.specialist-grid {
-  width:min(100%,1030px);
-  margin:0 auto;
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-}
-.specialist-card {
-  display:grid;
-  grid-template-columns:auto 1fr;
-  gap:14px;
-  min-width:0;
-  padding:18px;
-  border:1px solid var(--border);
-  border-radius:14px;
-  background:var(--surface);
-}
-.specialist-card h3 { margin:0 0 6px; font-size:1rem; }
-.specialist-card p { margin:0 0 9px; color:var(--muted); line-height:1.45; font-size:.86rem; }
-.specialist-icon { font-size:1.5rem; line-height:1; }
-.safety-depth-card {
-  width:min(100%,760px);
-  margin:18px auto 0;
-  padding:20px;
-  border:1px solid color-mix(in srgb,var(--warn) 48%,var(--border));
-  border-radius:14px;
-  background:color-mix(in srgb,var(--warn) 6%,var(--surface));
-}
-.safety-depth-card h3 { margin:0 0 7px; }
-.safety-depth-card p:not(.eyebrow) { color:var(--muted); line-height:1.5; }
+.state-map-name-link { cursor:pointer; }
 :focus-visible {
   outline:3px solid color-mix(in srgb,var(--accent) 78%,white);
   outline-offset:3px;
@@ -686,3 +657,9 @@ html:not([data-resolved-theme="dark"]) .radar-card {
 
 .warning-actions { display:flex; flex-wrap:wrap; gap:14px; margin-top:10px; }
 .warning-card[role="alert"] { border-left:4px solid var(--warn); }
+
+.radar-control:disabled,.radar-scrubber:disabled { opacity:.48; cursor:not-allowed; }
+.radar-frame[hidden] { display:none; }
+.radar-frame-loading[hidden] { display:none; }
+.state-map-place > circle { display:none !important; }
+.state-weather-marker { pointer-events:none; }
