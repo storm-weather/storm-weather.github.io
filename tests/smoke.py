@@ -76,7 +76,12 @@ check('.view-heading,.observation-summary,.forecast-days,.table-card,.radar-card
 qld_state=(ROOT/'content/weather/qld/index.html').read_text()
 check('>Brisbane</text>' in qld_state,'Brisbane missing from Queensland map')
 check('>Gold Coast</text>' in qld_state,'Gold Coast missing from Queensland map')
-check('--border: #c2c8cd;' in source_css,'light-mode border contrast regression')
+check('--border: #a8b0b7;' in source_css,'light-mode border contrast regression')
+check('Open Bureau warning feed ↗' in source_js and 'button-link' in source_css,'warning feed action is not visibly actionable')
+check('data-radar-layer="A"' in source_js and 'data-radar-layer="D"' in source_js,'radar rainfall layers missing')
+check('.loop.shtml' in source_js and 'bom-radar-loop' in source_js,'animated Bureau radar loop missing')
+check('hasFallback' in source_js and 'Live Bureau feed unavailable in this browser.' in source_js,'warning fallback consistency regression')
+check('mapGlyph' in source_js and 'renderStateMapWeather' in source_js,'weather glyph map markers missing')
 
 if fail:
     print('\n'.join('FAIL: '+x for x in fail)); sys.exit(1)
