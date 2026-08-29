@@ -1,0 +1,9 @@
+# Generated website is maintained as its own Git repository.
+/public/
+
+# Nift derived build metadata.
+/.nift/public/
+
+# Python development caches.
+__pycache__/
+*.pyc
