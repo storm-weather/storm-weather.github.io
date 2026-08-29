@@ -38,6 +38,16 @@ check((ROOT/'public/sitemap.xml').exists(),'sitemap missing')
 sitemap=(ROOT/'public/sitemap.xml').read_text()
 check('weather/vic/melbourne-3000/' in sitemap,'Melbourne missing from sitemap')
 check(sitemap.count('<url>') > 16000,'sitemap does not include national locality catalogue')
+# Product-polish regression checks
+source_home=(ROOT/'content/index.html').read_text(); source_template=(ROOT/'templates/template.html').read_text(); source_css=(ROOT/'content/assets/css/style.css').read_text(); source_js=(ROOT/'content/assets/js/script.js').read_text()
+check('data-search-copy-slot' not in source_home,'duplicate middle homepage search returned')
+for state in ('nsw','vic','qld','wa','sa','tas','nt','act'):
+    check(f"weather/{state}/index" in source_template,f'mobile state link missing for {state}')
+    state_html=(ROOT/f'content/weather/{state}/index.html').read_text()
+    check('state-overview-grid' in state_html and 'state-map-place' in state_html,f'state overview missing for {state}')
+check('.hourly-strip::-webkit-scrollbar' in source_css,'hourly scrollbar grab target not styled')
+check('.table-scroll { overflow-x:auto' in source_css,'forecast table horizontal scrolling regression')
+check("[$('[data-home-search-anchor]')]" in source_js,'homepage search clone count regressed')
 if fail:
     print('\n'.join('FAIL: '+x for x in fail)); sys.exit(1)
-print(f"PASS: Storm CP14 smoke checks ({len(rows)} locality pages)")
+print(f"PASS: Storm polish smoke checks ({len(rows)} locality pages)")
