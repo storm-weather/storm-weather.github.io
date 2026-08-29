@@ -19,7 +19,22 @@
         <div class="search-box"><span aria-hidden="true">⌕</span><input id="storm-search" type="search" autocomplete="off" placeholder="Search town, suburb or postcode" aria-autocomplete="list" aria-controls="storm-search-results" aria-expanded="false"><kbd>/</kbd></div>
         <div id="storm-search-results" class="search-results" role="listbox" hidden></div>
       </div>
-      <nav class="desktop-nav" aria-label="Primary"><a href="../../../#australia">Australia</a><a href="../../../#major-cities">Major cities</a><a href="../../../#data">Data</a></nav>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="../../../">Australia</a>
+        <details class="desktop-states">
+          <summary>States <span aria-hidden="true">⌄</span></summary>
+          <div class="desktop-states-menu">
+            <a href="../index.html">New South Wales</a>
+            <a href="../../vic/index.html">Victoria</a>
+            <a href="../../qld/index.html">Queensland</a>
+            <a href="../../wa/index.html">Western Australia</a>
+            <a href="../../sa/index.html">South Australia</a>
+            <a href="../../tas/index.html">Tasmania</a>
+            <a href="../../nt/index.html">Northern Territory</a>
+            <a href="../../act/index.html">Australian Capital Territory</a>
+          </div>
+        </details>
+      </nav>
       <div class="header-actions">
         <div class="theme-switcher" role="group" aria-label="Appearance">
           <button type="button" data-theme-choice="system" title="Use system appearance">Auto</button><button type="button" data-theme-choice="light" title="Use light appearance">☀</button><button type="button" data-theme-choice="dark" title="Use dark appearance">☾</button>
@@ -32,9 +47,7 @@
     <div class="mobile-menu-inner">
       <div class="mobile-search-slot"></div>
       <nav aria-label="Mobile primary">
-        <details open><summary><span>Weather</span><span class="disclosure" aria-hidden="true">⌄</span></summary><div class="mobile-links"><a href="../../../">Australia overview</a><a href="../../../#major-cities">Major cities</a><a href="../../../#search-all">All locations</a></div></details>
         <details><summary><span>States & territories</span><span class="disclosure" aria-hidden="true">⌄</span></summary><div class="mobile-links state-links"><a href="../index.html">New South Wales</a><a href="../../vic/index.html">Victoria</a><a href="../../qld/index.html">Queensland</a><a href="../../wa/index.html">Western Australia</a><a href="../../sa/index.html">South Australia</a><a href="../../tas/index.html">Tasmania</a><a href="../../nt/index.html">Northern Territory</a><a href="../../act/index.html">Australian Capital Territory</a></div></details>
-        <details><summary><span>About Storm</span><span class="disclosure" aria-hidden="true">⌄</span></summary><div class="mobile-links"><a href="../../../#data">Data & attribution</a><a href="../../../#about">About this prototype</a></div></details>
       </nav>
     </div>
   </div>
@@ -56,7 +69,7 @@
                            </section>
                            <noscript><div class="notice-card">Storm needs JavaScript to load live weather. This page still provides a stable link for Pilot Wilderness, NSW 2627.</div></noscript>
                          </main></div>
-  <footer class="site-footer"><div><strong>Storm</strong><span>Australian weather, clearly.</span></div><p>Private prototype. Weather fixture data is illustrative until an approved BOM publishing service is connected.</p></footer>
+  <footer class="site-footer"><div><strong>Storm</strong><span>Australian weather, clearly.</span></div></footer>
   <script src="../../../assets/js/script.js" defer></script>
 </body>
 </html>
