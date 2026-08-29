@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head><meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="color-scheme" content="light dark">
+      <meta name="description" content="Fast, clear Australian weather forecasts and observations.">
+      <title>Orion weather & forecast | Storm</title>
+      <script>
+      (function(){try{var s=localStorage.getItem('storm-theme')||'system';var d=document.documentElement;d.dataset.theme=s;if(s==='system'){d.dataset.resolvedTheme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}else{d.dataset.resolvedTheme=s}}catch(e){}})();
+      </script>
+      <link rel="stylesheet" href="../../../assets/css/style.css"></head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to weather</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../../../" aria-label="Storm home"><span class="brand-mark" aria-hidden="true">S</span><span>Storm</span></a>
+      <div class="global-search" data-location-search>
+        <label class="sr-only" for="storm-search">Search Australian locations or postcodes</label>
+        <div class="search-box"><span aria-hidden="true">⌕</span><input id="storm-search" type="search" autocomplete="off" placeholder="Search town, suburb or postcode" aria-autocomplete="list" aria-controls="storm-search-results" aria-expanded="false"><kbd>/</kbd></div>
+        <div id="storm-search-results" class="search-results" role="listbox" hidden></div>
+      </div>
+      <nav class="desktop-nav" aria-label="Primary"><a href="../../../#australia">Australia</a><a href="../../../#major-cities">Major cities</a><a href="../../../#data">Data</a></nav>
+      <div class="header-actions">
+        <div class="theme-switcher" role="group" aria-label="Appearance">
+          <button type="button" data-theme-choice="system" title="Use system appearance">Auto</button><button type="button" data-theme-choice="light" title="Use light appearance">☀</button><button type="button" data-theme-choice="dark" title="Use dark appearance">☾</button>
+        </div>
+        <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-menu" class="mobile-menu" hidden>
+    <div class="mobile-menu-inner">
+      <div class="mobile-search-slot"></div>
+      <nav aria-label="Mobile primary">
+        <details open><summary><span>Weather</span><span class="disclosure" aria-hidden="true">⌄</span></summary><div class="mobile-links"><a href="../../../">Australia overview</a><a href="../../../#major-cities">Major cities</a><a href="../../../#search-all">All locations</a></div></details>
+        <details><summary><span>States & territories</span><span class="disclosure" aria-hidden="true">⌄</span></summary><div class="mobile-links state-links"><a href="../../../#nsw">New South Wales</a><a href="../../../#vic">Victoria</a><a href="../../../#qld">Queensland</a><a href="../../../#wa">Western Australia</a><a href="../../../#sa">South Australia</a><a href="../../../#tas">Tasmania</a><a href="../../../#nt">Northern Territory</a><a href="../../../#act">Australian Capital Territory</a></div></details>
+        <details><summary><span>About Storm</span><span class="disclosure" aria-hidden="true">⌄</span></summary><div class="mobile-links"><a href="../../../#data">Data & attribution</a><a href="../../../#about">About this prototype</a></div></details>
+      </nav>
+    </div>
+  </div>
+  <div id="main-content"><main class="weather-app" data-location-id="qld-orion-4722" data-location-name="Orion" data-state="QLD" data-postcode="4722" data-lat="" data-lon="">
+                           <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../">Storm</a><span>/</span><span>Queensland</span><span>/</span><span aria-current="page">Orion</span></nav>
+                           <section class="location-heading">
+                             <div><p class="eyebrow">QLD 4722</p><h1>Orion weather</h1><p class="location-subtitle">Current conditions, today at a glance and the next seven days.</p></div>
+                             <button class="icon-button favourite-button" type="button" data-favourite aria-label="Add Orion to favourites"><span aria-hidden="true">☆</span></button>
+                           </section>
+                           <div class="view-tabs" role="navigation" aria-label="Orion weather views">
+                             <button class="view-tab is-active" data-view="today" aria-current="page">Today</button>
+                             <button class="view-tab" data-view="forecast">Forecast</button>
+                             <button class="view-tab" data-view="radar">Radar</button>
+                             <button class="view-tab" data-view="observations">Observations</button>
+                             <button class="view-tab" data-view="warnings">Warnings</button>
+                           </div>
+                           <section id="weather-view" class="weather-view" aria-live="polite">
+                             <div class="weather-loading"><span class="loading-pulse"></span><div><strong>Loading Orion weather</strong><span>Preparing the latest forecast.</span></div></div>
+                           </section>
+                           <noscript><div class="notice-card">Storm needs JavaScript to load live weather. This page still provides a stable link for Orion, QLD 4722.</div></noscript>
+                         </main></div>
+  <footer class="site-footer"><div><strong>Storm</strong><span>Australian weather, clearly.</span></div><p>Private prototype. Weather fixture data is illustrative until an approved BOM publishing service is connected.</p></footer>
+  <script src="../../../assets/js/script.js" defer></script>
+</body>
+</html>
