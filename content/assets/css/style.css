@@ -361,3 +361,43 @@ kbd { font-size:.72rem;border:1px solid var(--border);background:var(--surface-2
   .state-map-card { padding:12px; }
   .state-map { min-height:230px; }
 }
+
+
+/* Storm refinement pass */
+.desktop-nav { align-items:center; }
+.desktop-states { position:relative; }
+.desktop-states>summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:6px; color:var(--muted); }
+.desktop-states>summary::-webkit-details-marker { display:none; }
+.desktop-states>summary:hover,.desktop-states[open]>summary { color:var(--text); }
+.desktop-states-menu { position:absolute; top:calc(100% + 14px); right:0; width:250px; padding:8px; border:1px solid var(--border); border-radius:12px; background:var(--surface); box-shadow:var(--shadow); z-index:30; display:grid; }
+.desktop-states-menu a { padding:9px 10px; border-radius:8px; color:var(--text); font-size:.82rem; }
+.desktop-states-menu a:hover { background:var(--surface-2); }
+
+.daily-section { max-width:720px; margin:16px auto 0; }
+.daily-list { max-width:610px; margin:0 auto; }
+.day-row { grid-template-columns:110px 34px 150px 44px 44px; justify-content:center; }
+.day-row .rain { white-space:nowrap; }
+
+.state-map-land { vector-effect:non-scaling-stroke; }
+.state-all .section-heading { align-items:end; }
+.paged-location-list { min-height:548px; }
+.location-pagination { display:flex; align-items:center; justify-content:center; gap:16px; margin:20px auto 0; }
+.location-pagination button { border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:9px; padding:9px 13px; font:inherit; cursor:pointer; }
+.location-pagination button:hover:not(:disabled) { background:var(--surface-2); }
+.location-pagination button:disabled { opacity:.4; cursor:default; }
+.location-pagination span { color:var(--muted); font-size:.8rem; min-width:90px; text-align:center; }
+
+.home-page .section-heading>div:only-child { width:100%; }
+.australia-overview .section-heading { margin-bottom:16px; }
+.site-footer { justify-content:flex-start; }
+
+@media (max-width:760px) {
+  .daily-section { max-width:100%; }
+  .daily-list { max-width:100%; }
+  .day-row { grid-template-columns:minmax(80px,1fr) 30px minmax(88px,1.15fr) 36px 36px; gap:6px; }
+  .paged-location-list { min-height:0; grid-template-columns:1fr 1fr; }
+}
+@media (max-width:480px) {
+  .paged-location-list { grid-template-columns:1fr; }
+  .day-row { grid-template-columns:minmax(74px,1fr) 28px minmax(80px,1fr) 34px 34px; font-size:.82rem; }
+}

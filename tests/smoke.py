@@ -19,6 +19,10 @@ for r in rows[::211]:
     check((ROOT/'public'/r['url'].lstrip('/')/'index.html').exists(),f"missing sampled generated page {r['url']}")
 for state in ['act','nsw','nt','qld','sa','tas','vic','wa']:
     check((ROOT/f'public/weather/{state}/index.html').exists(),f'missing state index {state}')
+source_weather={p.relative_to(ROOT/'content') for p in (ROOT/'content/weather').rglob('*.html')}
+public_weather={p.relative_to(ROOT/'public') for p in (ROOT/'public/weather').rglob('*.html')}
+check(public_weather==source_weather,'generated weather tree contains stale or missing pages')
+
 html=(ROOT/'public/weather/vic/melbourne-3000/index.html').read_text()
 for needle in ['Melbourne weather','data-location-id="vic-melbourne-3000"','Today','Forecast','Radar','Observations','Warnings']:
     check(needle in html,f'Melbourne page missing {needle}')
@@ -31,7 +35,7 @@ for needle in ['html[data-resolved-theme="dark"]','@media (max-width: 1050px)','
     check(needle in css,f'responsive/theme/weather CSS missing {needle}')
 check('#181a1b' in css and '#202224' in css,'dark palette is not charcoal/grey')
 check('map-land' in home and home.count('class="map-land"')==2,'proper Australia mainland/Tasmania outline missing')
-check('City positions use real coordinates' in home,'map coordinate contract not visible')
+check('City positions use real coordinates' not in home,'internal map-coordinate copy leaked onto homepage')
 for k in ['rainLastHour','rain24h','rainSince9am','windGust','pressure','dewPoint']:
     check(k in fixtures['defaults'],f'weather fixture missing {k}')
 check((ROOT/'public/sitemap.xml').exists(),'sitemap missing')
@@ -48,6 +52,15 @@ for state in ('nsw','vic','qld','wa','sa','tas','nt','act'):
 check('.hourly-strip::-webkit-scrollbar' in source_css,'hourly scrollbar grab target not styled')
 check('.table-scroll { overflow-x:auto' in source_css,'forecast table horizontal scrolling regression')
 check("[$('[data-home-search-anchor]')]" in source_js,'homepage search clone count regressed')
+check('desktop-states' in source_template and 'Major cities' not in source_template and '>Data<' not in source_template,'desktop navigation not simplified')
+check('search-section' not in source_home and 'Prototype values remain illustrative' not in source_home,'homepage development copy returned')
+check('data-state-localities' in (ROOT/'content/weather/tas/index.html').read_text(),'state locality pagination mount missing')
+check('initStatePage' in source_js and 'pageSize=36' in source_js,'state locality JS pagination missing')
+check('No active warnings in the prototype data' not in source_js and 'Prototype visual' not in source_js,'placeholder weather copy leaked into UI')
+tas_state=(ROOT/'content/weather/tas/index.html').read_text()
+tas_points=tas_state.split('class="state-map-land" points="',1)[1].split('"',1)[0].split()
+check(len(tas_points)>=14,'Tasmania outline regressed to a coarse placeholder polygon')
+
 if fail:
     print('\n'.join('FAIL: '+x for x in fail)); sys.exit(1)
 print(f"PASS: Storm polish smoke checks ({len(rows)} locality pages)")

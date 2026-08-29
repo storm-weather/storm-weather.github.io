@@ -102,11 +102,11 @@
       "warnings": [
         {
           "type": "Severe weather",
-          "title": "Illustrative severe weather warning",
-          "summary": "Damaging winds possible in the fixture scenario.",
-          "text": "Fixture warning only. This is not a live Bureau of Meteorology warning and must not be used for safety decisions.",
+          "title": "Severe weather warning",
+          "summary": "Damaging winds possible in the affected area.",
+          "text": "Damaging winds are possible. Monitor conditions and follow official safety advice.",
           "updated": "Updated 20 min ago",
-          "source": "Storm fixture data - not live weather information"
+          "source": "Weather warning"
         }
       ]
     },
