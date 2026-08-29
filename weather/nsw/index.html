@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head><meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="color-scheme" content="light dark">
+      <meta name="description" content="Fast, clear Australian weather forecasts and observations.">
+      <title>New South Wales weather | Storm</title>
+      <script>
+      (function(){try{var s=localStorage.getItem('storm-theme')||'system';var d=document.documentElement;d.dataset.theme=s;if(s==='system'){d.dataset.resolvedTheme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}else{d.dataset.resolvedTheme=s}}catch(e){}})();
+      </script>
+      <link rel="stylesheet" href="../../assets/css/style.css"></head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to weather</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../../" aria-label="Storm home"><span class="brand-mark" aria-hidden="true">S</span><span>Storm</span></a>
+      <div class="global-search" data-location-search>
+        <label class="sr-only" for="storm-search">Search Australian locations or postcodes</label>
+        <div class="search-box"><span aria-hidden="true">⌕</span><input id="storm-search" type="search" autocomplete="off" placeholder="Search town, suburb or postcode" aria-autocomplete="list" aria-controls="storm-search-results" aria-expanded="false"><kbd>/</kbd></div>
+        <div id="storm-search-results" class="search-results" role="listbox" hidden></div>
+      </div>
+      <nav class="desktop-nav" aria-label="Primary"><a href="../../#australia">Australia</a><a href="../../#major-cities">Major cities</a><a href="../../#data">Data</a></nav>
+      <div class="header-actions">
+        <div class="theme-switcher" role="group" aria-label="Appearance">
+          <button type="button" data-theme-choice="system" title="Use system appearance">Auto</button><button type="button" data-theme-choice="light" title="Use light appearance">☀</button><button type="button" data-theme-choice="dark" title="Use dark appearance">☾</button>
+        </div>
+        <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-menu" class="mobile-menu" hidden>
+    <div class="mobile-menu-inner">
+      <div class="mobile-search-slot"></div>
+      <nav aria-label="Mobile primary">
+        <details open><summary><span>Weather</span><span class="disclosure" aria-hidden="true">⌄</span></summary><div class="mobile-links"><a href="../../">Australia overview</a><a href="../../#major-cities">Major cities</a><a href="../../#search-all">All locations</a></div></details>
+        <details><summary><span>States & territories</span><span class="disclosure" aria-hidden="true">⌄</span></summary><div class="mobile-links state-links"><a href="../../#nsw">New South Wales</a><a href="../../#vic">Victoria</a><a href="../../#qld">Queensland</a><a href="../../#wa">Western Australia</a><a href="../../#sa">South Australia</a><a href="../../#tas">Tasmania</a><a href="../../#nt">Northern Territory</a><a href="../../#act">Australian Capital Territory</a></div></details>
+        <details><summary><span>About Storm</span><span class="disclosure" aria-hidden="true">⌄</span></summary><div class="mobile-links"><a href="../../#data">Data & attribution</a><a href="../../#about">About this prototype</a></div></details>
+      </nav>
+    </div>
+  </div>
+  <div id="main-content"><main class="weather-app state-index"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">Storm</a><span>/</span><span aria-current="page">New South Wales</span></nav><p class="eyebrow">NSW</p><h1>New South Wales weather</h1><p class="location-subtitle">Browse Storm weather pages by locality and postcode.</p><div class="location-list"><a class="location-list-row" href="albury-2640/index.html"><strong>Albury</strong><span>2640</span></a><a class="location-list-row" href="bathurst-2795/index.html"><strong>Bathurst</strong><span>2795</span></a><a class="location-list-row" href="broken-hill-2880/index.html"><strong>Broken Hill</strong><span>2880</span></a><a class="location-list-row" href="coffs-harbour-2450/index.html"><strong>Coffs Harbour</strong><span>2450</span></a><a class="location-list-row" href="dubbo-2830/index.html"><strong>Dubbo</strong><span>2830</span></a><a class="location-list-row" href="lismore-2480/index.html"><strong>Lismore</strong><span>2480</span></a><a class="location-list-row" href="newcastle-2300/index.html"><strong>Newcastle</strong><span>2300</span></a><a class="location-list-row" href="orange-2800/index.html"><strong>Orange</strong><span>2800</span></a><a class="location-list-row" href="port-macquarie-2444/index.html"><strong>Port Macquarie</strong><span>2444</span></a><a class="location-list-row" href="richmond-2753/index.html"><strong>Richmond</strong><span>2753</span></a><a class="location-list-row" href="springfield-2250/index.html"><strong>Springfield</strong><span>2250</span></a><a class="location-list-row" href="sydney-2000/index.html"><strong>Sydney</strong><span>2000</span></a><a class="location-list-row" href="tamworth-2340/index.html"><strong>Tamworth</strong><span>2340</span></a><a class="location-list-row" href="wagga-wagga-2650/index.html"><strong>Wagga Wagga</strong><span>2650</span></a><a class="location-list-row" href="wollongong-2500/index.html"><strong>Wollongong</strong><span>2500</span></a></div></main></div>
+  <footer class="site-footer"><div><strong>Storm</strong><span>Australian weather, clearly.</span></div><p>Private prototype. Weather fixture data is illustrative until an approved BOM publishing service is connected.</p></footer>
+  <script src="../../assets/js/script.js" defer></script>
+</body>
+</html>

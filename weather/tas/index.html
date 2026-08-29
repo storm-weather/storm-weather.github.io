@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head><meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="color-scheme" content="light dark">
+      <meta name="description" content="Fast, clear Australian weather forecasts and observations.">
+      <title>Tasmania weather | Storm</title>
+      <script>
+      (function(){try{var s=localStorage.getItem('storm-theme')||'system';var d=document.documentElement;d.dataset.theme=s;if(s==='system'){d.dataset.resolvedTheme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}else{d.dataset.resolvedTheme=s}}catch(e){}})();
+      </script>
+      <link rel="stylesheet" href="../../assets/css/style.css"></head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to weather</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../../" aria-label="Storm home"><span class="brand-mark" aria-hidden="true">S</span><span>Storm</span></a>
+      <div class="global-search" data-location-search>
+        <label class="sr-only" for="storm-search">Search Australian locations or postcodes</label>
+        <div class="search-box"><span aria-hidden="true">⌕</span><input id="storm-search" type="search" autocomplete="off" placeholder="Search town, suburb or postcode" aria-autocomplete="list" aria-controls="storm-search-results" aria-expanded="false"><kbd>/</kbd></div>
+        <div id="storm-search-results" class="search-results" role="listbox" hidden></div>
+      </div>
+      <nav class="desktop-nav" aria-label="Primary"><a href="../../#australia">Australia</a><a href="../../#major-cities">Major cities</a><a href="../../#data">Data</a></nav>
+      <div class="header-actions">
+        <div class="theme-switcher" role="group" aria-label="Appearance">
+          <button type="button" data-theme-choice="system" title="Use system appearance">Auto</button><button type="button" data-theme-choice="light" title="Use light appearance">☀</button><button type="button" data-theme-choice="dark" title="Use dark appearance">☾</button>
+        </div>
+        <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-menu" class="mobile-menu" hidden>
+    <div class="mobile-menu-inner">
+      <div class="mobile-search-slot"></div>
+      <nav aria-label="Mobile primary">
+        <details open><summary><span>Weather</span><span class="disclosure" aria-hidden="true">⌄</span></summary><div class="mobile-links"><a href="../../">Australia overview</a><a href="../../#major-cities">Major cities</a><a href="../../#search-all">All locations</a></div></details>
+        <details><summary><span>States & territories</span><span class="disclosure" aria-hidden="true">⌄</span></summary><div class="mobile-links state-links"><a href="../../#nsw">New South Wales</a><a href="../../#vic">Victoria</a><a href="../../#qld">Queensland</a><a href="../../#wa">Western Australia</a><a href="../../#sa">South Australia</a><a href="../../#tas">Tasmania</a><a href="../../#nt">Northern Territory</a><a href="../../#act">Australian Capital Territory</a></div></details>
+        <details><summary><span>About Storm</span><span class="disclosure" aria-hidden="true">⌄</span></summary><div class="mobile-links"><a href="../../#data">Data & attribution</a><a href="../../#about">About this prototype</a></div></details>
+      </nav>
+    </div>
+  </div>
+  <div id="main-content"><main class="weather-app state-index"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">Storm</a><span>/</span><span aria-current="page">Tasmania</span></nav><p class="eyebrow">TAS</p><h1>Tasmania weather</h1><p class="location-subtitle">Browse Storm weather pages by locality and postcode.</p><div class="location-list"><a class="location-list-row" href="burnie-7320/index.html"><strong>Burnie</strong><span>7320</span></a><a class="location-list-row" href="devonport-7310/index.html"><strong>Devonport</strong><span>7310</span></a><a class="location-list-row" href="hobart-7000/index.html"><strong>Hobart</strong><span>7000</span></a><a class="location-list-row" href="kingston-7050/index.html"><strong>Kingston</strong><span>7050</span></a><a class="location-list-row" href="launceston-7250/index.html"><strong>Launceston</strong><span>7250</span></a><a class="location-list-row" href="queenstown-7467/index.html"><strong>Queenstown</strong><span>7467</span></a><a class="location-list-row" href="st-helens-7216/index.html"><strong>St Helens</strong><span>7216</span></a><a class="location-list-row" href="ulverstone-7315/index.html"><strong>Ulverstone</strong><span>7315</span></a></div></main></div>
+  <footer class="site-footer"><div><strong>Storm</strong><span>Australian weather, clearly.</span></div><p>Private prototype. Weather fixture data is illustrative until an approved BOM publishing service is connected.</p></footer>
+  <script src="../../assets/js/script.js" defer></script>
+</body>
+</html>
