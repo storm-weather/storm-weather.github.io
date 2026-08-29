@@ -5,7 +5,7 @@
   --surface-3: #e5e8ea;
   --text: #1d1f21;
   --muted: #687078;
-  --border: #d9dde0;
+  --border: #c2c8cd;
   --accent: #277455;
   --accent-2: #1c5c41;
   --sun: #e5a827;
@@ -436,3 +436,25 @@ kbd { font-size:.72rem;border:1px solid var(--border);background:var(--surface-2
 .hourly-section { width:min(100%,1030px); margin-left:auto; margin-right:auto; }
 .daily-section { width:min(100%,600px); max-width:600px; }
 .daily-list { width:min(100%,500px); max-width:500px; }
+
+/* Storm bug-fix pass */
+.weather-summary { margin-left:auto; margin-right:auto; width:min(100%,1030px); }
+.hourly-section { margin-left:auto !important; margin-right:auto !important; }
+.view-heading,.observation-summary,.forecast-days,.table-card,.radar-card,.warning-list { margin-left:auto; margin-right:auto; }
+.forecast-days { width:min(100%,1030px); }
+.forecast-summary,.observation-summary { width:min(100%,1030px); }
+.page-jump [data-page-total] { min-width:0; width:auto; text-align:left; margin-left:-2px; }
+.page-jump { gap:6px; white-space:nowrap; }
+html:not([data-resolved-theme="dark"]) .now-card,
+html:not([data-resolved-theme="dark"]) .rain-card,
+html:not([data-resolved-theme="dark"]) .detail-card,
+html:not([data-resolved-theme="dark"]) .hourly-section,
+html:not([data-resolved-theme="dark"]) .daily-section,
+html:not([data-resolved-theme="dark"]) .table-card,
+html:not([data-resolved-theme="dark"]) .observation-summary,
+html:not([data-resolved-theme="dark"]) .state-map-card,
+html:not([data-resolved-theme="dark"]) .state-featured,
+html:not([data-resolved-theme="dark"]) .location-list-row { border-color:#bcc3c8; }
+@media(max-width:760px){
+  .weather-summary,.hourly-section,.forecast-days,.view-heading,.observation-summary,.table-card,.radar-card,.warning-list { width:100%; max-width:100%; }
+}
