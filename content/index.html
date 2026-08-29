@@ -1,0 +1,20 @@
+<main class="home-page">
+  <section class="home-hero" id="australia">
+    <p class="eyebrow">Australia now</p>
+    <h1>Weather without the clutter.</h1>
+    <p class="hero-copy">See what matters now, what is coming next, and jump straight to weather for towns, suburbs and postcodes across Australia.</p>
+    <div class="hero-search" data-home-search-anchor></div>
+  </section>
+  <section class="australia-overview" aria-labelledby="national-heading">
+    <div class="section-heading"><div><p class="eyebrow">National snapshot</p><h2 id="national-heading">Around Australia</h2></div><p>Illustrative fixture data while Storm remains a private prototype.</p></div>
+    <div class="australia-layout">
+      <div class="australia-map-card">
+        <svg class="australia-map" viewBox="0 0 780 620" role="img" aria-labelledby="map-title map-desc"><title id="map-title">Major city temperatures across Australia</title><desc id="map-desc">A stylised map with links to capital city weather pages.</desc><path class="map-land" d="M111 179 182 92 291 70 397 105 467 79 585 109 654 181 677 259 641 334 617 419 541 471 461 460 404 507 330 495 275 449 205 444 153 376 94 309 77 238Z"/><path class="map-tas" d="M410 536 458 545 473 580 442 603 402 579Z"/><g data-map-cities></g></svg>
+        <div class="map-legend"><span><i class="legend-dot"></i> Select a city</span><span>Temperatures update in-browser</span></div>
+      </div>
+      <div class="major-grid" id="major-cities" data-major-cities></div>
+    </div>
+  </section>
+  <section class="search-section" id="search-all"><div class="section-heading"><div><p class="eyebrow">Find your place</p><h2>Town, suburb or postcode</h2></div><p>Search is backed by Storm's static location catalogue, not a server.</p></div><div class="search-callout"><div data-search-copy-slot></div><div><strong>Fast static URLs</strong><p>Every catalogue entry gets its own Nift-generated weather page, while one shared JavaScript app does the live-data work.</p></div></div></section>
+  <section class="info-grid" id="data"><article><p class="eyebrow">Data architecture</p><h2>Weather data stays replaceable.</h2><p>Storm uses its own internal weather contract so forecast, observation and warning sources can change without rewriting every page.</p></article><article id="about"><p class="eyebrow">Prototype status</p><h2>Built privately first.</h2><p>Storm is being built and tested before publication while the appropriate Bureau of Meteorology third-party data arrangement is confirmed.</p></article></section>
+</main>
