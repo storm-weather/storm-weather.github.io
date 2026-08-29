@@ -27,3 +27,11 @@ Before publication, confirm the appropriate Registered User Service/data licence
 Storm's national overview outline is derived from the Natural Earth low-resolution Australia geometry. Natural Earth map data is public domain. The current SVG path is projected into Storm's 760 x 560 view box without using a runtime mapping library.
 
 Capital markers use WGS84 latitude/longitude coordinates and are projected by `projectAustralia()` in the shared browser application. They are not hand-positioned against the artwork. This keeps Perth, Darwin, Adelaide, Melbourne, Hobart, Canberra, Sydney and Brisbane geographically consistent if the map presentation changes.
+
+## Prototype live radar and warnings
+
+Storm's Radar view may load the Bureau's current 128 km radar GIF for a configured nearby radar site and links to the matching Bureau product page. The Bureau documents individual radar images as five-minute products and publishes radar product/site catalogues.
+
+Storm's Warnings view attempts to read the Bureau's state/territory land-warning XML/RSS feed in the browser. If cross-origin browser access prevents parsing it, Storm falls back to a direct link to the official feed. The Bureau explicitly says RSS warnings are an alternate access mechanism and not the sole source during warning events.
+
+These integrations are for private prototype evaluation until Storm has confirmed the appropriate Bureau publishing/registered-user licence and attribution arrangement. Do not treat the current anonymous/RSS access as publication approval.

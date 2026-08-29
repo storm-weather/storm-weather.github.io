@@ -15,6 +15,11 @@ STATE_CENTRES={
 'TAS':[('Hobart',-42.8821,147.3272),('Launceston',-41.4332,147.1441),('Devonport',-41.1806,146.3464),('Burnie',-41.0521,145.9069),('Ulverstone',-41.1603,146.1825),('Queenstown',-42.0805,145.5565),('St Helens',-41.3200,148.2500)],
 'NT':[('Darwin',-12.4634,130.8456),('Palmerston',-12.4860,130.9833),('Katherine',-14.4652,132.2635),('Tennant Creek',-19.6497,134.1914),('Alice Springs',-23.6980,133.8807),('Nhulunbuy',-12.1825,136.7817)],
 'ACT':[('Canberra',-35.2809,149.1300),('Belconnen',-35.2386,149.0669),('Gungahlin',-35.1859,149.1310),('Tuggeranong',-35.4244,149.0888)]}
+STATE_LABELS={
+'TAS':{'Burnie':(10,-8),'Ulverstone':(10,17),'Devonport':(10,-12),'Launceston':(10,5),'St Helens':(10,5),'Queenstown':(10,5),'Hobart':(10,5)},
+'NT':{'Darwin':(10,-8),'Palmerston':(10,17),'Katherine':(10,5),'Tennant Creek':(10,5),'Alice Springs':(10,5),'Nhulunbuy':(10,5)}
+}
+
 STATE_BOUNDS={'NSW':(140.8,154,-37.6,-28),'VIC':(140.7,150.2,-39.4,-33.8),'QLD':(137.8,154,-29.3,-10.3),'WA':(112.5,129.2,-35.5,-13),'SA':(128.8,141.2,-38.2,-25.8),'TAS':(143.7,148.7,-43.8,-39.4),'NT':(128.7,138.2,-26.2,-10.5),'ACT':(148.7,149.5,-35.95,-35.05)}
 STATE_SHAPES={'WA': [(125.08818, -32.72931),
         (124.22446, -32.96007),
@@ -279,22 +284,7 @@ STATE_SHAPES={'WA': [(125.08818, -32.72931),
          (147.7, -36.0),
          (149.0, -36.0),
          (149.86108, -37.50689)],
- 'TAS': [(148.28994, -40.87861),
-         (148.36247, -42.0654),
-         (148.01962, -42.40825),
-         (147.91413, -43.21263),
-         (147.56468, -42.93571),
-         (146.87239, -43.6346),
-         (146.6614, -43.58185),
-         (146.04823, -43.54888),
-         (145.43505, -42.69176),
-         (145.29659, -42.03243),
-         (144.71638, -41.16212),
-         (144.74276, -40.70718),
-         (145.39549, -40.79289),
-         (146.3647, -41.13574),
-         (146.90535, -40.99728),
-         (147.68995, -40.80608)],
+ 'TAS': [(147.68995, -40.80608), (148.28994, -40.87861), (148.36247, -42.0654), (148.01962, -42.40825), (147.91413, -43.21263), (147.56468, -42.93571), (146.87239, -43.6346), (146.6614, -43.58185), (146.04823, -43.54888), (145.43505, -42.69176), (145.29659, -42.03243), (144.71638, -41.16212), (144.74276, -40.70718), (145.39549, -40.79289), (146.3647, -41.13574), (146.90535, -40.99728), (147.68995, -40.80608)],
  'ACT': [(149.45, -35.95), (149.45, -35.1), (148.75, -35.1), (148.75, -35.95)]}
 
 STATE_NAMES={'ACT':'Australian Capital Territory','NSW':'New South Wales','NT':'Northern Territory','QLD':'Queensland','SA':'South Australia','TAS':'Tasmania','VIC':'Victoria','WA':'Western Australia'}
@@ -338,7 +328,7 @@ def load_rows():
 
 def page(r):
     return f'''<main class="weather-app" data-location-id="{r['id']}" data-location-name="{r['name']}" data-state="{r['state']}" data-postcode="{r['postcode']}" data-lat="{'' if r['lat'] is None else r['lat']}" data-lon="{'' if r['lon'] is None else r['lon']}">
-  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="@pathto('/')">Storm</a><span>/</span><span>{STATE_NAMES[r['state']]}</span><span>/</span><span aria-current="page">{r['name']}</span></nav>
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="@pathto('/')">Storm</a><span>/</span><a href="@pathto('weather/{r['state'].lower()}/index')">{STATE_NAMES[r['state']]}</a><span>/</span><span aria-current="page">{r['name']}</span></nav>
   <section class="location-heading">
     <div><p class="eyebrow">{r['state']} {r['postcode']}</p><h1>{r['name']} weather</h1><p class="location-subtitle">Current conditions, today at a glance and the next seven days.</p></div>
     <button class="icon-button favourite-button" type="button" data-favourite aria-label="Add {r['name']} to favourites"><span aria-hidden="true">☆</span></button>
@@ -362,6 +352,9 @@ def state_page(state, items):
     centres=[]
     for name,lat,lon in STATE_CENTRES.get(state,[]):
         r=by_name.get(name.casefold())
+        if not r:
+            candidates=[x for x in items if x['name'].casefold().startswith(name.casefold())]
+            if candidates: r=min(candidates,key=lambda x: abs((x.get('lat') or lat)-lat)+abs((x.get('lon') or lon)-lon))
         if r: centres.append((name,lat,lon,r['url']))
     shape=STATE_SHAPES[state]
     minlon=min(lon for lon,lat in shape); maxlon=max(lon for lon,lat in shape)
@@ -373,9 +366,19 @@ def state_page(state, items):
     def xy(lat,lon):
         return (ox+(lon-minlon)*scale, oy+(maxlat-lat)*scale)
     outline=' '.join(f'{xy(lat,lon)[0]:.1f},{xy(lat,lon)[1]:.1f}' for lon,lat in shape)
-    dots=''.join(f'<a class="state-map-place" href="@pathto(\'{url.strip("/")}/index\')"><circle cx="{xy(lat,lon)[0]:.1f}" cy="{xy(lat,lon)[1]:.1f}" r="6"/><text x="{xy(lat,lon)[0]+9:.1f}" y="{xy(lat,lon)[1]+4:.1f}">{name}</text></a>' for name,lat,lon,url in centres)
+    state_shape=f'<polygon class="state-map-land" points="{outline}"/>'
+    if state=='TAS':
+        pts=[xy(lat,lon) for lon,lat in shape]
+        mids=[((pts[i][0]+pts[(i+1)%len(pts)][0])/2,(pts[i][1]+pts[(i+1)%len(pts)][1])/2) for i in range(len(pts))]
+        d=f'M {mids[-1][0]:.1f},{mids[-1][1]:.1f} '+ ' '.join(f'Q {pts[i][0]:.1f},{pts[i][1]:.1f} {mids[i][0]:.1f},{mids[i][1]:.1f}' for i in range(len(pts)))+' Z'
+        state_shape=f'<path class="state-map-land" d="{d}"/>'
+    dot_parts=[]
+    for name,lat,lon,url in centres:
+        x,y=xy(lat,lon); dx,dy=STATE_LABELS.get(state,{}).get(name,(9,4)); anchor='end' if dx<0 else 'start'
+        dot_parts.append(f'<a class="state-map-place" href="@pathto(\'{url.strip("/")}/index\')"><circle cx="{x:.1f}" cy="{y:.1f}" r="6"/><text x="{x+dx:.1f}" y="{y+dy:.1f}" text-anchor="{anchor}">{name}</text></a>')
+    dots=''.join(dot_parts)
     featured=''.join(f'<a class="state-featured-place" href="@pathto(\'{url.strip("/")}/index\')"><strong>{name}</strong><span>Weather →</span></a>' for name,lat,lon,url in centres)
-    return f"""<main class=\"weather-app state-index\" data-state-index=\"{state}\"><nav class=\"breadcrumbs\" aria-label=\"Breadcrumb\"><a href=\"@pathto('/')\">Storm</a><span>/</span><span aria-current=\"page\">{STATE_NAMES[state]}</span></nav><section class=\"state-heading\"><p class=\"eyebrow\">{state}</p><h1>{STATE_NAMES[state]} weather</h1></section><section class=\"state-overview-grid\"><div class=\"state-map-card\"><div class=\"state-map-title\"><h2>{STATE_NAMES[state]} at a glance</h2><span>Major centres</span></div><svg class=\"state-map\" viewBox=\"0 0 700 460\" role=\"img\" aria-label=\"Major weather locations across {STATE_NAMES[state]}\"><polygon class=\"state-map-land\" points=\"{outline}\"/>{dots}</svg></div><div class=\"state-featured\"><h2>Major places</h2>{featured}</div></section><section class=\"state-all\"><div class=\"section-heading\"><div><p class=\"eyebrow\">All locations</p><h2>Browse by locality</h2></div><p>{len(items):,} localities and postcodes</p></div><div class=\"location-list paged-location-list\" data-state-localities aria-live=\"polite\"></div><div class=\"location-pagination\" data-state-pagination hidden><button type=\"button\" data-page-prev>← Previous</button><span data-page-status></span><button type=\"button\" data-page-next>Next →</button></div></section></main>"""
+    return f"""<main class=\"weather-app state-index\" data-state-index=\"{state}\"><nav class=\"breadcrumbs\" aria-label=\"Breadcrumb\"><a href=\"@pathto('/')\">Storm</a><span>/</span><span aria-current=\"page\">{STATE_NAMES[state]}</span></nav><section class=\"state-heading\"><p class=\"eyebrow\">{state}</p><h1>{STATE_NAMES[state]} weather</h1></section><section class=\"state-overview-grid\"><div class=\"state-map-card\"><div class=\"state-map-title\"><h2>{STATE_NAMES[state]} at a glance</h2><span>Major centres</span></div><svg class=\"state-map\" viewBox=\"0 0 700 460\" role=\"img\" aria-label=\"Major weather locations across {STATE_NAMES[state]}\">{state_shape}{dots}</svg></div><div class=\"state-featured\"><h2>Major places</h2>{featured}</div></section><section class=\"state-all\"><div class=\"section-heading\"><div><p class=\"eyebrow\">All locations</p><h2>Browse by locality</h2></div><p>{len(items):,} localities and postcodes</p></div><div class=\"location-list paged-location-list\" data-state-localities aria-live=\"polite\"></div><div class=\"location-pagination\" data-state-pagination hidden><button type=\"button\" data-page-prev>← Previous</button><label class=\"page-jump\">Page <input type=\"number\" min=\"1\" step=\"1\" inputmode=\"numeric\" data-page-input aria-label=\"Go to locality page\"> <span data-page-total></span></label><button type=\"button\" data-page-next>Next →</button></div></section></main>"""
 
 
 def main():
@@ -389,7 +392,8 @@ def main():
       {'name':'assets/js/script','title':'script','content-ext':'.js','output-ext':'.js'},
       {'name':'assets/data/locations','title':'locations','content-ext':'.json','output-ext':'.json'},
       {'name':'assets/data/location-search','title':'location search','content-ext':'.json','output-ext':'.json'},
-      {'name':'assets/data/weather-fixtures','title':'weather fixtures','content-ext':'.json','output-ext':'.json'}
+      {'name':'assets/data/weather-fixtures','title':'weather fixtures','content-ext':'.json','output-ext':'.json'},
+      {'name':'starred/index','title':'Starred locations | Storm','template':'templates/template.html'}
     ]
     by_state={}
     for r in rows:

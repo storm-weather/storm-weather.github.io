@@ -13,6 +13,7 @@
       </div>
       <nav class="desktop-nav" aria-label="Primary">
         <a href="@pathto('/')">Australia</a>
+        <a href="@pathto('starred/index')">Starred</a>
         <details class="desktop-states">
           <summary>States <span aria-hidden="true">⌄</span></summary>
           <div class="desktop-states-menu">
@@ -39,6 +40,7 @@
     <div class="mobile-menu-inner">
       <div class="mobile-search-slot"></div>
       <nav aria-label="Mobile primary">
+        <a class="mobile-top-link" href="@pathto('starred/index')">Starred locations</a>
         <details><summary><span>States & territories</span><span class="disclosure" aria-hidden="true">⌄</span></summary><div class="mobile-links state-links"><a href="@pathto('weather/nsw/index')">New South Wales</a><a href="@pathto('weather/vic/index')">Victoria</a><a href="@pathto('weather/qld/index')">Queensland</a><a href="@pathto('weather/wa/index')">Western Australia</a><a href="@pathto('weather/sa/index')">South Australia</a><a href="@pathto('weather/tas/index')">Tasmania</a><a href="@pathto('weather/nt/index')">Northern Territory</a><a href="@pathto('weather/act/index')">Australian Capital Territory</a></div></details>
       </nav>
     </div>

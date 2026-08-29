@@ -58,8 +58,15 @@ check('data-state-localities' in (ROOT/'content/weather/tas/index.html').read_te
 check('initStatePage' in source_js and 'pageSize=36' in source_js,'state locality JS pagination missing')
 check('No active warnings in the prototype data' not in source_js and 'Prototype visual' not in source_js,'placeholder weather copy leaked into UI')
 tas_state=(ROOT/'content/weather/tas/index.html').read_text()
-tas_points=tas_state.split('class="state-map-land" points="',1)[1].split('"',1)[0].split()
-check(len(tas_points)>=14,'Tasmania outline regressed to a coarse placeholder polygon')
+check(('class="state-map-land" d="' in tas_state or 'class="state-map-land" points="' in tas_state),'Tasmania outline missing')
+check('Devonport</text>' in tas_state and 'Ulverstone</text>' in tas_state,'Tasmania major-place labels missing')
+check('data-page-input' in tas_state,'state page-number jump missing')
+nt_state=(ROOT/'content/weather/nt/index.html').read_text()
+check('>Darwin</text>' in nt_state,'Darwin missing from NT map')
+check('@pathto(\'weather/tas/index\')' in (ROOT/'content/weather/tas/devonport-7310/index.html').read_text(),'state breadcrumb link missing')
+check((ROOT/'content/starred/index.html').exists(),'starred locations page missing')
+for token in ('BOM_RADAR','BOM_WARNINGS','initFavouritesPage','initDesktopStates'):
+    check(token in source_js,f'{token} regression')
 
 if fail:
     print('\n'.join('FAIL: '+x for x in fail)); sys.exit(1)

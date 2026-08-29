@@ -36,6 +36,11 @@
       "output-ext": ".json"
     },
     {
+      "name": "starred/index",
+      "title": "Starred locations | Storm",
+      "template": "templates/template.html"
+    },
+    {
       "name": "weather/act/acton-2601/index",
       "title": "Acton weather & forecast | Storm",
       "template": "templates/template.html"
