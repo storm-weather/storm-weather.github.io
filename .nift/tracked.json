@@ -1,0 +1,450 @@
+{
+  "tracked": [
+    {
+      "name": "/",
+      "title": "Storm - Australian weather",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "assets/css/style",
+      "title": "style",
+      "content-ext": ".css",
+      "output-ext": ".css"
+    },
+    {
+      "name": "assets/js/script",
+      "title": "script",
+      "content-ext": ".js",
+      "output-ext": ".js"
+    },
+    {
+      "name": "assets/data/locations",
+      "title": "locations",
+      "content-ext": ".json",
+      "output-ext": ".json"
+    },
+    {
+      "name": "assets/data/weather-fixtures",
+      "title": "weather fixtures",
+      "content-ext": ".json",
+      "output-ext": ".json"
+    },
+    {
+      "name": "weather/vic/melbourne-3000/index",
+      "title": "Melbourne weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/nsw/sydney-2000/index",
+      "title": "Sydney weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/qld/brisbane-4000/index",
+      "title": "Brisbane weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/wa/perth-6000/index",
+      "title": "Perth weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/sa/adelaide-5000/index",
+      "title": "Adelaide weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/tas/hobart-7000/index",
+      "title": "Hobart weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/nt/darwin-0800/index",
+      "title": "Darwin weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/act/canberra-2600/index",
+      "title": "Canberra weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/vic/geelong-3220/index",
+      "title": "Geelong weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/vic/ballarat-3350/index",
+      "title": "Ballarat weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/vic/bendigo-3550/index",
+      "title": "Bendigo weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/vic/mildura-3500/index",
+      "title": "Mildura weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/vic/warrnambool-3280/index",
+      "title": "Warrnambool weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/vic/shepparton-3630/index",
+      "title": "Shepparton weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/vic/traralgon-3844/index",
+      "title": "Traralgon weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/vic/wodonga-3690/index",
+      "title": "Wodonga weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/nsw/newcastle-2300/index",
+      "title": "Newcastle weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/nsw/wollongong-2500/index",
+      "title": "Wollongong weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/nsw/wagga-wagga-2650/index",
+      "title": "Wagga Wagga weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/nsw/coffs-harbour-2450/index",
+      "title": "Coffs Harbour weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/nsw/port-macquarie-2444/index",
+      "title": "Port Macquarie weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/nsw/tamworth-2340/index",
+      "title": "Tamworth weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/nsw/dubbo-2830/index",
+      "title": "Dubbo weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/nsw/orange-2800/index",
+      "title": "Orange weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/nsw/bathurst-2795/index",
+      "title": "Bathurst weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/nsw/albury-2640/index",
+      "title": "Albury weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/nsw/broken-hill-2880/index",
+      "title": "Broken Hill weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/nsw/lismore-2480/index",
+      "title": "Lismore weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/qld/gold-coast-4217/index",
+      "title": "Gold Coast weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/qld/sunshine-coast-4558/index",
+      "title": "Sunshine Coast weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/qld/cairns-4870/index",
+      "title": "Cairns weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/qld/townsville-4810/index",
+      "title": "Townsville weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/qld/toowoomba-4350/index",
+      "title": "Toowoomba weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/qld/rockhampton-4700/index",
+      "title": "Rockhampton weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/qld/mackay-4740/index",
+      "title": "Mackay weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/qld/bundaberg-4670/index",
+      "title": "Bundaberg weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/qld/gladstone-4680/index",
+      "title": "Gladstone weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/qld/mount-isa-4825/index",
+      "title": "Mount Isa weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/wa/fremantle-6160/index",
+      "title": "Fremantle weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/wa/bunbury-6230/index",
+      "title": "Bunbury weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/wa/geraldton-6530/index",
+      "title": "Geraldton weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/wa/albany-6330/index",
+      "title": "Albany weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/wa/kalgoorlie-6430/index",
+      "title": "Kalgoorlie weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/wa/broome-6725/index",
+      "title": "Broome weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/wa/karratha-6714/index",
+      "title": "Karratha weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/wa/esperance-6450/index",
+      "title": "Esperance weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/wa/margaret-river-6285/index",
+      "title": "Margaret River weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/sa/mount-gambier-5290/index",
+      "title": "Mount Gambier weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/sa/whyalla-5600/index",
+      "title": "Whyalla weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/sa/port-augusta-5700/index",
+      "title": "Port Augusta weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/sa/port-lincoln-5606/index",
+      "title": "Port Lincoln weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/sa/murray-bridge-5253/index",
+      "title": "Murray Bridge weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/sa/victor-harbor-5211/index",
+      "title": "Victor Harbor weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/sa/coober-pedy-5723/index",
+      "title": "Coober Pedy weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/tas/launceston-7250/index",
+      "title": "Launceston weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/tas/devonport-7310/index",
+      "title": "Devonport weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/tas/burnie-7320/index",
+      "title": "Burnie weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/tas/ulverstone-7315/index",
+      "title": "Ulverstone weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/tas/queenstown-7467/index",
+      "title": "Queenstown weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/tas/st-helens-7216/index",
+      "title": "St Helens weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/nt/alice-springs-0870/index",
+      "title": "Alice Springs weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/nt/katherine-0850/index",
+      "title": "Katherine weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/nt/tennant-creek-0860/index",
+      "title": "Tennant Creek weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/nt/nhulunbuy-0880/index",
+      "title": "Nhulunbuy weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/nt/yulara-0872/index",
+      "title": "Yulara weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/act/belconnen-2617/index",
+      "title": "Belconnen weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/act/gungahlin-2912/index",
+      "title": "Gungahlin weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/act/tuggeranong-2900/index",
+      "title": "Tuggeranong weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/vic/richmond-3121/index",
+      "title": "Richmond weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/nsw/richmond-2753/index",
+      "title": "Richmond weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/qld/springfield-4300/index",
+      "title": "Springfield weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/nsw/springfield-2250/index",
+      "title": "Springfield weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/act/kingston-2604/index",
+      "title": "Kingston weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/tas/kingston-7050/index",
+      "title": "Kingston weather & forecast | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/act/index",
+      "title": "Australian Capital Territory weather | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/nsw/index",
+      "title": "New South Wales weather | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/nt/index",
+      "title": "Northern Territory weather | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/qld/index",
+      "title": "Queensland weather | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/sa/index",
+      "title": "South Australia weather | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/tas/index",
+      "title": "Tasmania weather | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/vic/index",
+      "title": "Victoria weather | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "weather/wa/index",
+      "title": "Western Australia weather | Storm",
+      "template": "templates/template.html"
+    },
+    {
+      "name": "sitemap",
+      "title": "sitemap",
+      "content-ext": ".xml",
+      "output-ext": ".xml",
+      "template": ""
+    }
+  ]
+}
