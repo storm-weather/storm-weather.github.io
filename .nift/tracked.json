@@ -24,6 +24,12 @@
       "output-ext": ".json"
     },
     {
+      "name": "assets/data/location-search",
+      "title": "location search",
+      "content-ext": ".json",
+      "output-ext": ".json"
+    },
+    {
       "name": "assets/data/weather-fixtures",
       "title": "weather fixtures",
       "content-ext": ".json",

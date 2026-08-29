@@ -74,6 +74,7 @@ def main():
       {'name':'assets/css/style','title':'style','content-ext':'.css','output-ext':'.css'},
       {'name':'assets/js/script','title':'script','content-ext':'.js','output-ext':'.js'},
       {'name':'assets/data/locations','title':'locations','content-ext':'.json','output-ext':'.json'},
+      {'name':'assets/data/location-search','title':'location search','content-ext':'.json','output-ext':'.json'},
       {'name':'assets/data/weather-fixtures','title':'weather fixtures','content-ext':'.json','output-ext':'.json'}
     ]
     by_state={}
@@ -88,6 +89,7 @@ def main():
         state_path.write_text(f'<main class="weather-app state-index"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="@pathto(\'/\')">Storm</a><span>/</span><span aria-current="page">{STATE_NAMES[state]}</span></nav><p class="eyebrow">{state}</p><h1>{STATE_NAMES[state]} weather</h1><p class="location-subtitle">Browse Storm weather pages by locality and postcode.</p><div class="location-list">{cards}</div></main>',encoding='utf-8')
         tracked.append({'name':f'weather/{state.lower()}/index','title':f'{STATE_NAMES[state]} weather | Storm','template':'templates/template.html'})
     (ROOT/'content/assets/data/locations.json').write_text(json.dumps({'generated_from':rows[0]['source'] if rows else 'none','count':len(rows),'locations':rows},separators=(',',':')),encoding='utf-8')
+    (ROOT/'content/assets/data/location-search.json').write_text(json.dumps({'count':len(rows),'locations':[[r['name'],r['state'],r['postcode'],r['url']] for r in rows]},separators=(',',':')),encoding='utf-8')
     # Static sitemap is generated alongside the page catalogue. Replace the host only if Storm moves domains.
     urls=['https://storm-weather.github.io/']+[f"https://storm-weather.github.io/weather/{s.lower()}/" for s in sorted(by_state)]+[f"https://storm-weather.github.io{r['url']}" for r in rows]
     sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls)+'</urlset>\n'
