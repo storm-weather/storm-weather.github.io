@@ -443,7 +443,7 @@ def main():
         state_path.write_text(state_page(state,items),encoding='utf-8')
         tracked.append({'name':f'weather/{state.lower()}/index','title':f'{STATE_NAMES[state]} weather | Storm','template':'templates/template.html'})
     (ROOT/'content/assets/data/locations.json').write_text(json.dumps({'generated_from':rows[0]['source'] if rows else 'none','count':len(rows),'locations':rows},separators=(',',':')),encoding='utf-8')
-    (ROOT/'content/assets/data/location-search.json').write_text(json.dumps({'count':len(rows),'locations':[[r['name'],r['state'],r['postcode'],r['url']] for r in rows]},separators=(',',':')),encoding='utf-8')
+    (ROOT/'content/assets/data/location-search.json').write_text(json.dumps({'count':len(rows),'locations':[[r['name'],r['state'],r['postcode'],r['url'],r.get('lat'),r.get('lon')] for r in rows]},separators=(',',':')),encoding='utf-8')
     # Static sitemap is generated alongside the page catalogue. Replace the host only if Storm moves domains.
     urls=['https://storm-weather.github.io/']+[f"https://storm-weather.github.io/weather/{s.lower()}/" for s in sorted(by_state)]+[f"https://storm-weather.github.io{r['url']}" for r in rows]
     sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls)+'</urlset>\n'
