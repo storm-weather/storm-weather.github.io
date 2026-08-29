@@ -329,9 +329,7 @@ kbd { font-size:.72rem;border:1px solid var(--border);background:var(--surface-2
 .state-map-title span { color:var(--muted); font-size:.76rem; }
 .state-map { display:block; width:100%; height:auto; min-height:340px; }
 .state-map-land { fill:var(--surface-2); stroke:var(--border); stroke-width:2; }
-.state-map-place circle { fill:var(--surface); stroke:var(--accent); stroke-width:3; }
 .state-map-place text { fill:var(--text); font-size:12px; font-weight:700; paint-order:stroke; stroke:var(--surface); stroke-width:3px; }
-.state-map-place:hover circle { stroke:var(--rain); stroke-width:5; }
 .state-map-place:hover text { fill:var(--accent-2); }
 .state-featured { padding:18px; display:grid; gap:6px; }
 .state-featured h2 { margin-bottom:6px; }
@@ -661,5 +659,36 @@ html:not([data-resolved-theme="dark"]) .radar-card {
 .radar-control:disabled,.radar-scrubber:disabled { opacity:.48; cursor:not-allowed; }
 .radar-frame[hidden] { display:none; }
 .radar-frame-loading[hidden] { display:none; }
-.state-map-place > circle { display:none !important; }
 .state-weather-marker { pointer-events:none; }
+
+
+/* Radar layer composition + state-map cleanup */
+.state-map-place .icon-sun circle { fill:currentColor; stroke:none; }
+.radar-stage {
+  position:relative;
+  width:min(100%,640px);
+  aspect-ratio:1/1;
+  min-height:0;
+  margin:14px auto 0;
+  overflow:hidden;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:var(--surface-2);
+}
+.radar-map-layer {
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  pointer-events:none;
+}
+.radar-background { z-index:0; }
+.radar-topography { z-index:1; }
+.radar-frame { z-index:2; }
+.radar-range { z-index:3; }
+.radar-locations { z-index:4; }
+.radar-frame-loading { z-index:5; }
+.radar-player.is-static .radar-control,
+.radar-player.is-static .radar-scrubber { opacity:.45; }
