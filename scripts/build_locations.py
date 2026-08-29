@@ -18,8 +18,12 @@ STATE_CENTRES={
 STATE_CENTRE_ALIASES={'QLD':{'Brisbane':'Brisbane City','Gold Coast':'Surfers Paradise'}}
 STATE_LABELS={
 'QLD':{'Brisbane':(-12,-10),'Gold Coast':(-12,18),'Toowoomba':(-12,6)},
+'SA':{'Adelaide':(-14,-8),'Mount Gambier':(12,6),'Whyalla':(13,12),'Port Augusta':(-13,-9),'Port Lincoln':(-13,7),'Murray Bridge':(13,4),'Victor Harbor':(13,15),'Coober Pedy':(12,5)},
 'TAS':{'Burnie':(10,-8),'Ulverstone':(10,17),'Devonport':(10,-12),'Launceston':(10,5),'St Helens':(10,5),'Queenstown':(10,5),'Hobart':(10,5)},
 'NT':{'Darwin':(10,-8),'Palmerston':(10,17),'Katherine':(10,5),'Tennant Creek':(10,5),'Alice Springs':(10,5),'Nhulunbuy':(10,5)}
+}
+STATE_MARKER_OFFSETS={
+'SA':{'Adelaide':(-8,-7),'Whyalla':(8,8),'Port Augusta':(-7,-7),'Murray Bridge':(10,1),'Victor Harbor':(-2,10)}
 }
 
 STATE_BOUNDS={'NSW':(140.8,154,-37.6,-28),'VIC':(140.7,150.2,-39.4,-33.8),'QLD':(137.8,154,-29.3,-10.3),'WA':(112.5,129.2,-35.5,-13),'SA':(128.8,141.2,-38.2,-25.8),'TAS':(143.7,148.7,-43.8,-39.4),'NT':(128.7,138.2,-26.2,-10.5),'ACT':(148.7,149.5,-35.95,-35.05)}
@@ -385,7 +389,9 @@ def state_page(state, items):
         state_shape=f'<path class="state-map-land" d="{d}"/>'
     dot_parts=[]
     for name,lat,lon,url in centres:
-        x,y=xy(lat,lon); dx,dy=STATE_LABELS.get(state,{}).get(name,(9,4)); anchor='end' if dx<0 else 'start'
+        x,y=xy(lat,lon)
+        mx,my=STATE_MARKER_OFFSETS.get(state,{}).get(name,(0,0)); x+=mx; y+=my
+        dx,dy=STATE_LABELS.get(state,{}).get(name,(9,4)); anchor='end' if dx<0 else 'start'
         location_id='/'.join(url.strip('/').split('/')[1:]).replace('/','-')
         dot_parts.append(f'<g class="state-map-place" data-location-id="{location_id}" data-location-name="{name}" data-x="{x:.1f}" data-y="{y:.1f}"><g data-state-weather-marker aria-hidden="true"></g><a class="state-map-name-link" href="@pathto(\'{url.strip("/")}/index\')"><text x="{x+dx:.1f}" y="{y+dy:.1f}" text-anchor="{anchor}">{name}</text></a></g>')
     dots=''.join(dot_parts)

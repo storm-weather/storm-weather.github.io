@@ -80,84 +80,114 @@ function todayView(loc,w){const hours=forecastHours(loc,w,12),days=dailyForecast
 function forecastView(loc,w){const rows=forecastHours(loc,w,48),groups=[];for(let i=0;i<rows.length;i+=24)groups.push(rows.slice(i,i+24));const total=rows.reduce((s,h)=>s+h.rainMm,0).toFixed(1),wettest=rows.reduce((a,b)=>a.rainMm>b.rainMm?a:b),temps=rows.map(h=>h.temp);return `<div class="view-heading"><div><p class="eyebrow">48 hours</p><h2>Hourly forecast</h2><p>Temperature, feels-like, rainfall, humidity and wind without hiding the millimetres.</p></div></div><section class="observation-summary forecast-summary"><div class="observation-stats"><div><span>Forecast rain</span><strong>${total} mm</strong></div><div><span>Wettest hour</span><strong>${wettest.rainMm} mm · ${wettest.time}</strong></div><div><span>Temperature range</span><strong>${Math.min(...temps)}° – ${Math.max(...temps)}°</strong></div><div><span>Peak gust</span><strong>${Math.max(...rows.map(h=>h.gust))} km/h</strong></div></div></section><div class="forecast-days">${groups.map((g,gi)=>`<section><div class="forecast-day-title">${gi===0?'Today into tomorrow':'Following 24 hours'}</div><div class="table-card"><div class="table-scroll"><table class="weather-table"><thead><tr><th>Time</th><th>Weather</th><th>Temp</th><th>Feels</th><th>Rain</th><th>Chance</th><th>Humidity</th><th>Wind</th><th>Gust</th></tr></thead><tbody>${g.map(h=>`<tr><td class="time-cell">${h.time}</td><td><div class="condition-cell">${iconSvg(h.condition)}<span>${escapeHtml(h.condition)}</span></div></td><td>${h.temp}°</td><td>${h.feels}°</td><td class="rain-cell">${h.rainMm} mm</td><td>${h.rainChance}%</td><td>${h.humidity}%</td><td>${h.wind} km/h</td><td>${h.gust} km/h</td></tr>`).join('')}</tbody></table></div></div></section>`).join('')}</div>`}
 function observationsView(loc,w){const rows=observationHours(loc,w,24),rain=rows.reduce((s,r)=>s+r.rainMm,0).toFixed(1),temps=rows.map(r=>r.temp);return `<div class="view-heading"><div><p class="eyebrow">Past 24 hours</p><h2>Hourly observations</h2><p>Observed conditions are kept distinct from the forecast for ${escapeHtml(loc.name)}.</p></div></div><section class="observation-summary"><h2>${escapeHtml(w.station||`${loc.name} observation station`)}</h2><div class="observation-stats"><div><span>Last hour</span><strong>${w.rainLastHour??rows.at(-1).rainMm} mm rain</strong></div><div><span>Past 24 hours</span><strong>${w.rain24h??rain} mm rain</strong></div><div><span>24 h low / high</span><strong>${Math.min(...temps)}° / ${Math.max(...temps)}°</strong></div><div><span>Highest gust</span><strong>${Math.max(...rows.map(r=>r.gust))} km/h</strong></div></div><div class="observation-stats secondary-observation-stats"><div><span>Pressure</span><strong>${w.pressure||1015} hPa</strong></div><div><span>Dew point</span><strong>${w.dewPoint??Math.round(w.temperature-5)}°</strong></div><div><span>Since 9 am</span><strong>${w.rainSince9am??0} mm rain</strong></div><div><span>Station</span><strong>${escapeHtml(w.station||'Nearby station')}</strong></div></div></section><div class="table-card"><div class="table-scroll"><table class="weather-table"><thead><tr><th>Time</th><th>Temp</th><th>Feels</th><th>Humidity</th><th>Wind</th><th>Gust</th><th>Rain</th><th>Pressure</th></tr></thead><tbody>${rows.slice().reverse().map(h=>`<tr><td class="time-cell">${h.time}</td><td>${h.temp}°</td><td>${h.feels}°</td><td>${h.humidity}%</td><td>${h.wind} km/h</td><td>${h.gust} km/h</td><td class="rain-cell">${h.rainMm} mm</td><td>${h.pressure} hPa</td></tr>`).join('')}</tbody></table></div></div>`}
 function radarView(loc){
-  const site=BOM_RADAR[loc.state]||BOM_RADAR.NSW,id=site.id;
-  const official=`https://www.bom.gov.au/products/IDR${id}A.loop.shtml`;
-  return `<div class="view-heading"><div><p class="eyebrow">Radar</p><h2>Rain around ${escapeHtml(loc.name)}</h2><p class="view-intro">Recent Bureau radar frames centred on ${escapeHtml(site.name)}.</p></div><a class="bom-source-link button-link" href="${official}" target="_blank" rel="noopener">Open official radar ↗</a></div>
+  const site=BOM_RADAR[loc.state]||BOM_RADAR.NSW,id=site.id,baseId=`IDR${id}3`;
+  const official=`https://www.bom.gov.au/products/${baseId}.loop.shtml`;
+  return `<div class="view-heading"><div><p class="eyebrow">Radar</p><h2>Rain around ${escapeHtml(loc.name)}</h2><p class="view-intro">Recent 128 km Bureau radar centred on ${escapeHtml(site.name)}.</p></div><a class="bom-source-link button-link" href="${official}" target="_blank" rel="noopener">Open official radar ↗</a></div>
   <section class="radar-card native-radar-card" data-radar-site="${id}">
-    <div class="radar-layer-tabs" role="group" aria-label="Radar rainfall layer">
-      <button class="radar-layer is-active" type="button" data-radar-layer="A">5 min rain</button>
-      <button class="radar-layer" type="button" data-radar-layer="B">1 hour rain</button>
-      <button class="radar-layer" type="button" data-radar-layer="C">Since 9 am</button>
-      <button class="radar-layer" type="button" data-radar-layer="D">24 hour rain</button>
+    <div class="radar-layer-tabs" role="group" aria-label="Radar display">
+      <button class="radar-layer is-active" type="button" data-radar-mode="loop">Radar loop</button>
+      <button class="radar-layer" type="button" data-radar-mode="A">5 min rain</button>
+      <button class="radar-layer" type="button" data-radar-mode="B">1 hour rain</button>
+      <button class="radar-layer" type="button" data-radar-mode="C">Since 9 am</button>
+      <button class="radar-layer" type="button" data-radar-mode="D">24 hour rain</button>
     </div>
-    <div class="radar-stage">
-      <img class="radar-frame" data-radar-image alt="Recent 128 km Bureau radar rainfall image from ${escapeHtml(site.name)}">
+    <div class="radar-stage" data-radar-stage>
+      <img class="radar-map-layer radar-background" data-radar-background alt="" aria-hidden="true">
+      <img class="radar-map-layer radar-topography" data-radar-topography alt="" aria-hidden="true">
+      <img class="radar-map-layer radar-frame" data-radar-image alt="Recent Bureau radar image from ${escapeHtml(site.name)}">
+      <img class="radar-map-layer radar-range" data-radar-range alt="" aria-hidden="true">
+      <img class="radar-map-layer radar-locations" data-radar-locations alt="" aria-hidden="true">
       <div class="radar-frame-loading" data-radar-loading>Finding recent radar frames…</div>
     </div>
-    <div class="radar-player">
+    <div class="radar-player" data-radar-player>
       <button type="button" class="radar-control" data-radar-prev aria-label="Previous radar frame">←</button>
       <button type="button" class="radar-control radar-play" data-radar-play aria-pressed="false">▶ Play</button>
       <button type="button" class="radar-control" data-radar-next aria-label="Next radar frame">→</button>
       <input class="radar-scrubber" data-radar-scrubber type="range" min="0" max="0" value="0" step="1" aria-label="Radar frame" disabled>
       <time class="radar-time" data-radar-time>Loading…</time>
     </div>
-    <div class="radar-status"><span class="status-dot" aria-hidden="true"></span><span data-radar-layer-label>5 minute rainfall</span><span data-radar-frame-count></span><span> · Bureau of Meteorology</span></div>
+    <div class="radar-status"><span class="status-dot" aria-hidden="true"></span><span data-radar-layer-label>Radar loop</span><span data-radar-frame-count></span><span> · Bureau of Meteorology</span></div>
   </section>`;
 }
 function bindRadar(root){
   const card=$('[data-radar-site]',root),img=$('[data-radar-image]',root),loading=$('[data-radar-loading]',root),
     scrub=$('[data-radar-scrubber]',root),play=$('[data-radar-play]',root),prev=$('[data-radar-prev]',root),next=$('[data-radar-next]',root),
-    time=$('[data-radar-time]',root),buttons=$$('[data-radar-layer]',root),label=$('[data-radar-layer-label]',root),count=$('[data-radar-frame-count]',root);
+    time=$('[data-radar-time]',root),buttons=$$('[data-radar-mode]',root),label=$('[data-radar-layer-label]',root),count=$('[data-radar-frame-count]',root),
+    player=$('[data-radar-player]',root);
   if(!card||!img||!scrub)return;
-  const site=card.dataset.radarSite,names={A:'5 minute rainfall',B:'1 hour rainfall',C:'rainfall since 9 am',D:'previous 24 hour rainfall'};
-  let layer='A',index=0,timer=null,frames=[],loadToken=0;
+  const site=card.dataset.radarSite,baseId=`IDR${site}3`,names={loop:'Radar loop',A:'5 minute rainfall',B:'1 hour rainfall',C:'rainfall since 9 am',D:'previous 24 hour rainfall'};
+  let mode='loop',index=0,timer=null,frames=[],loadToken=0;
+  const transparencyBase=`https://www.bom.gov.au/products/radar_transparencies/${baseId}`;
+  $('[data-radar-background]',root).src=`${transparencyBase}.background.png`;
+  $('[data-radar-topography]',root).src=`${transparencyBase}.topography.png`;
+  $('[data-radar-range]',root).src=`${transparencyBase}.range.png`;
+  $('[data-radar-locations]',root).src=`${transparencyBase}.locations.png`;
+
   function utcStamp(d){return `${d.getUTCFullYear()}${String(d.getUTCMonth()+1).padStart(2,'0')}${String(d.getUTCDate()).padStart(2,'0')}${String(d.getUTCHours()).padStart(2,'0')}${String(d.getUTCMinutes()).padStart(2,'0')}`}
   function candidateFrames(){
-    const now=new Date();now.setUTCSeconds(0,0);now.setUTCMinutes(now.getUTCMinutes()-now.getUTCMinutes()%5);
-    return Array.from({length:25},(_,i)=>{const d=new Date(now.getTime()-(24-i)*5*60000);return {date:d,url:`https://www.bom.gov.au/radar/IDR${site}${layer}.T.${utcStamp(d)}.png`}})
+    const now=new Date();now.setUTCSeconds(0,0);
+    const candidates=new Map();
+    for(const step of [5,6]){
+      const rounded=new Date(now.getTime());rounded.setUTCMinutes(rounded.getUTCMinutes()-rounded.getUTCMinutes()%step);
+      for(let i=0;i<14;i++){
+        const d=new Date(rounded.getTime()-i*step*60000);
+        candidates.set(utcStamp(d),{date:d,url:`https://www.bom.gov.au/radar/${baseId}.T.${utcStamp(d)}.png`});
+      }
+    }
+    return [...candidates.values()].sort((a,b)=>a.date-b.date);
   }
   function probe(frame){
     return new Promise(resolve=>{
       const test=new Image();let settled=false;
       const done=ok=>{if(settled)return;settled=true;resolve(ok?frame:null)};
-      test.onload=()=>done(test.naturalWidth>40&&test.naturalHeight>40);
+      test.onload=()=>done(test.naturalWidth>=500&&test.naturalHeight>=500);
       test.onerror=()=>done(false);
       test.src=frame.url;
-      setTimeout(()=>done(false),5000);
+      setTimeout(()=>done(false),4500);
     });
   }
   function stop(){if(timer){clearInterval(timer);timer=null}play.textContent='▶ Play';play.setAttribute('aria-pressed','false')}
+  function setControls(enabled){
+    for(const el of [scrub,play,prev,next])el.disabled=!enabled;
+    if(player)player.classList.toggle('is-static',!enabled);
+  }
   function paint(){
     if(!frames.length)return;
     index=Math.max(0,Math.min(index,frames.length-1));scrub.value=String(index);
     const f=frames[index];img.src=f.url;img.hidden=false;
     time.dateTime=f.date.toISOString();time.textContent=f.date.toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit',timeZone:'UTC'})+' UTC';
   }
-  function start(){if(frames.length<2)return;stop();play.textContent='❚❚ Pause';play.setAttribute('aria-pressed','true');timer=setInterval(()=>{index=index>=frames.length-1?0:index+1;paint()},850)}
-  async function discover(nextLayer){
-    stop();layer=nextLayer;const token=++loadToken;
-    buttons.forEach(b=>b.classList.toggle('is-active',b.dataset.radarLayer===layer));
-    if(label)label.textContent=names[layer];
-    loading.hidden=false;loading.textContent='Finding recent radar frames…';img.hidden=true;frames=[];scrub.disabled=true;play.disabled=true;prev.disabled=true;next.disabled=true;
+  function start(){if(frames.length<2)return;stop();play.textContent='❚❚ Pause';play.setAttribute('aria-pressed','true');timer=setInterval(()=>{index=index>=frames.length-1?0:index+1;paint()},900)}
+  async function discoverLoop(){
+    const token=++loadToken;stop();loading.hidden=false;loading.textContent='Finding recent radar frames…';img.hidden=true;frames=[];setControls(false);
     const found=(await Promise.all(candidateFrames().map(probe))).filter(Boolean);
     if(token!==loadToken)return;
     frames=found.slice(-8);index=Math.max(0,frames.length-1);
     if(!frames.length){
-      loading.textContent='Recent timestamped frames are unavailable. Showing the latest Bureau image.';
-      const latest=`https://www.bom.gov.au/radar/IDR${site}${layer}.gif`;
-      img.onload=()=>{loading.hidden=true};img.onerror=()=>{loading.textContent='Radar image unavailable.'};img.src=latest;img.hidden=false;
-      time.textContent='Latest available';if(count)count.textContent='';return;
+      loading.textContent='Recent loop frames are unavailable. Showing the latest radar image.';
+      img.onload=()=>{loading.hidden=true};img.onerror=()=>{loading.textContent='Radar image unavailable.'};
+      img.src=`https://www.bom.gov.au/radar/${baseId}.gif`;img.hidden=false;time.textContent='Latest available';if(count)count.textContent='';return;
     }
-    loading.hidden=true;scrub.disabled=false;play.disabled=frames.length<2;prev.disabled=frames.length<2;next.disabled=frames.length<2;
-    scrub.max=String(frames.length-1);if(count)count.textContent=` · ${frames.length} verified frames`;paint();
+    loading.hidden=true;scrub.max=String(frames.length-1);setControls(frames.length>1);if(count)count.textContent=` · ${frames.length} verified frames`;paint();
     if(frames.length>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches)start();
+  }
+  function showAccumulation(nextMode){
+    ++loadToken;stop();frames=[];setControls(false);loading.hidden=false;loading.textContent=`Loading ${names[nextMode]}…`;img.hidden=true;
+    const latest=`https://www.bom.gov.au/radar/IDR${site}${nextMode}.gif`;
+    img.onload=()=>{loading.hidden=true;img.hidden=false;time.textContent='Latest available';if(count)count.textContent=' · latest product'};
+    img.onerror=()=>{loading.textContent=`${names[nextMode]} image unavailable.`};
+    img.src=latest;
+  }
+  function select(nextMode){
+    mode=nextMode;buttons.forEach(b=>b.classList.toggle('is-active',b.dataset.radarMode===mode));if(label)label.textContent=names[mode];
+    if(mode==='loop')discoverLoop();else showAccumulation(mode);
   }
   play.addEventListener('click',()=>timer?stop():start());
   prev.addEventListener('click',()=>{stop();if(frames.length){index=index<=0?frames.length-1:index-1;paint()}});
   next.addEventListener('click',()=>{stop();if(frames.length){index=index>=frames.length-1?0:index+1;paint()}});
   scrub.addEventListener('input',()=>{stop();index=Number(scrub.value);paint()});
-  buttons.forEach(b=>b.addEventListener('click',()=>discover(b.dataset.radarLayer)));
-  discover('A');
+  buttons.forEach(b=>b.addEventListener('click',()=>select(b.dataset.radarMode)));
+  select('loop');
 }
 function warningCards(items){
   return (items||[]).map(x=>`<article class="warning-card"><div class="warning-meta"><span>${escapeHtml(x.type||'Weather warning')}</span><span>${escapeHtml(x.updated||'Updated recently')}</span></div><h3>${escapeHtml(x.title)}</h3><p>${escapeHtml(x.text||x.summary||'')}</p></article>`).join('');
