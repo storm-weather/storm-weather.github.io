@@ -767,3 +767,49 @@ html[data-resolved-theme="dark"] .storm-radar-map .leaflet-control-zoom a {
 .storm-radar-map .leaflet-tooltip.radar-selected-label::before {
   border-top-color:rgba(255,255,255,.88);
 }
+
+
+/* Clickable Storm locality targets over cartographic radar labels */
+.radar-locality-hit {
+  width:34px !important;
+  height:34px !important;
+  margin:0 !important;
+  border:0 !important;
+  background:transparent !important;
+  cursor:pointer;
+}
+.radar-locality-hit span {
+  display:block;
+  width:100%;
+  height:100%;
+  border:1px solid transparent;
+  border-radius:50%;
+}
+.radar-locality-hit:hover span,
+.radar-locality-hit:focus span {
+  border-color:rgba(39,116,85,.6);
+  background:rgba(255,255,255,.12);
+}
+.storm-radar-popup .leaflet-popup-content-wrapper {
+  border:1px solid #a8b0b7;
+  border-radius:12px;
+  box-shadow:0 8px 28px rgba(0,0,0,.2);
+}
+.storm-radar-popup .leaflet-popup-content {
+  margin:12px 14px;
+}
+.radar-locality-popup {
+  display:grid;
+  gap:4px;
+  min-width:150px;
+  color:#1d1f21;
+}
+.radar-locality-popup strong { font-size:.95rem; }
+.radar-locality-popup span { color:#687078; font-size:.76rem; }
+.radar-locality-popup a {
+  margin-top:5px;
+  color:#1c5c41;
+  font-weight:750;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
