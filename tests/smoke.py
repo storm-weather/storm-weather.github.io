@@ -98,7 +98,7 @@ check("FULL_CSV_PATH=ROOT/'data/australian-postcodes.csv'" in (ROOT/'scripts/bui
 check('.wmts-radar-card .radar-layer-tabs' in source_css and 'margin:14px 16px 0' in source_css,'radar layer toolbar separation missing')
 check("maxZoom:13" in source_js and "maxNativeZoom:8" in source_js,'radar overzoom contract missing')
 check("maxNativeZoom:10" in source_js and "maxZoom:13" in source_js,'basemap overzoom contract missing')
-check("radar-place-label" in source_css and "paintPlaceLabels" in source_js,'radar locality labels missing')
+check('voyager_only_labels' in source_js and "pane:'placeLabels'" in source_js,'radar cartographic label overlay missing')
 check("r[4],lon:r[5]" in source_js,'coordinate-bearing location search parser missing')
 search_data=json.loads((ROOT/'content/assets/data/location-search.json').read_text())
 check(any(r[0]=='Hobart' and len(r)>=6 and r[4] and r[5] for r in search_data['locations']),'Hobart missing from radar label catalogue')
