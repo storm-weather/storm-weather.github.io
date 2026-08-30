@@ -138,7 +138,7 @@ function radarView(loc){
 function bindRadar(root){
   const mapEl=$('[data-storm-radar-map]',root),buttons=$$('[data-radar-wmts]',root),scrub=$('[data-radar-scrubber]',root),play=$('[data-radar-play]',root),prev=$('[data-radar-prev]',root),next=$('[data-radar-next]',root),time=$('[data-radar-time]',root),status=$('[data-radar-status]',root),legendTitle=$('[data-radar-legend-title]',root);
   if(!mapEl)return;const app=$('.weather-app[data-location-id]'),stateCode=app?.dataset.state||'',fallback=RADAR_STATE_CENTRES[stateCode]||[-25.3,133.8],rawLat=Number(app?.dataset.lat),rawLon=Number(app?.dataset.lon),lat=Number.isFinite(rawLat)&&rawLat!==0?rawLat:fallback[0],lon=Number.isFinite(rawLon)&&rawLon!==0?rawLon:fallback[1];
-  let map=null,base=null,overlay=null,labels=null,marker=null,currentKey='rain_rate',times=[],index=0,timer=null,token=0,disposed=false,themeObserver=null;
+  let map=null,base=null,overlay=null,labels=null,marker=null,localityHits=null,localityLocations=[],currentKey='rain_rate',times=[],index=0,timer=null,token=0,disposed=false,themeObserver=null;
   const stop=()=>{if(timer){clearInterval(timer);timer=null}play.textContent='▶ Play';play.setAttribute('aria-pressed','false')};
   function formatTime(value,layer){const d=new Date(value);return layer.step>=1440?d.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'}):d.toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'})}
   function makeBomLayer(L,layer,timeValue){const Tile=L.TileLayer.extend({
@@ -158,6 +158,38 @@ function bindRadar(root){
       subdomains:'abcd',pane:'placeLabels',maxZoom:20,maxNativeZoom:20,
       attribution:'© OpenStreetMap contributors © CARTO'
     }).addTo(map);
+    map.createPane('localityHits');map.getPane('localityHits').style.zIndex='560';
+    localityHits=L.layerGroup().addTo(map);
+    function paintLocalityHits(){
+      if(disposed||!map||!localityHits)return;
+      localityHits.clearLayers();
+      const zoom=map.getZoom();if(zoom<7)return;
+      const bounds=map.getBounds().pad(.12),centre=map.getCenter(),currentPath=location.pathname.replace(/index\.html$/,''),limit=zoom>=11?160:zoom>=9?100:55;
+      const candidates=localityLocations.filter(l=>{
+        const la=Number(l.lat),lo=Number(l.lon);
+        return Number.isFinite(la)&&Number.isFinite(lo)&&la!==0&&lo!==0&&bounds.contains([la,lo])&&l.url!==currentPath;
+      }).sort((a,b)=>{
+        const da=(Number(a.lat)-centre.lat)**2+(Number(a.lon)-centre.lng)**2;
+        const db=(Number(b.lat)-centre.lat)**2+(Number(b.lon)-centre.lng)**2;
+        return da-db||a.name.localeCompare(b.name)||a.postcode.localeCompare(b.postcode);
+      }).slice(0,limit);
+      const seen=new Set();
+      candidates.forEach(l=>{
+        const key=`${Number(l.lat).toFixed(4)},${Number(l.lon).toFixed(4)},${l.name}`;
+        if(seen.has(key))return;seen.add(key);
+        const hit=L.marker([Number(l.lat),Number(l.lon)],{
+          pane:'localityHits',
+          keyboard:true,
+          riseOnHover:true,
+          title:`${l.name} weather`,
+          icon:L.divIcon({className:'radar-locality-hit',html:'<span aria-hidden="true"></span>',iconSize:[34,34],iconAnchor:[17,17]})
+        });
+        hit.bindPopup(`<div class="radar-locality-popup"><strong>${escapeHtml(l.name)}</strong><span>${escapeHtml(l.state)} ${escapeHtml(l.postcode)}</span><a href="${escapeHtml(l.url)}">View ${escapeHtml(l.name)} weather →</a></div>`,{closeButton:true,offset:[0,-8],className:'storm-radar-popup'});
+        hit.addTo(localityHits);
+      });
+    }
+    map.on('moveend zoomend',paintLocalityHits);
+    loadLocations().then(locations=>{if(disposed)return;localityLocations=locations;paintLocalityHits()}).catch(()=>{});
     marker=L.circleMarker([lat,lon],{radius:6,weight:3,fillOpacity:1}).addTo(map);
     marker.bindTooltip(app?.dataset.locationName||'Selected location',{direction:'top',permanent:true,offset:[0,-8],className:'radar-selected-label'});
     map.setView([lat,lon],8);
