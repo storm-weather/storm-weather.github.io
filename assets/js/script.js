@@ -138,7 +138,7 @@ function radarView(loc){
 function bindRadar(root){
   const mapEl=$('[data-storm-radar-map]',root),buttons=$$('[data-radar-wmts]',root),scrub=$('[data-radar-scrubber]',root),play=$('[data-radar-play]',root),prev=$('[data-radar-prev]',root),next=$('[data-radar-next]',root),time=$('[data-radar-time]',root),status=$('[data-radar-status]',root),legendTitle=$('[data-radar-legend-title]',root);
   if(!mapEl)return;const app=$('.weather-app[data-location-id]'),stateCode=app?.dataset.state||'',fallback=RADAR_STATE_CENTRES[stateCode]||[-25.3,133.8],rawLat=Number(app?.dataset.lat),rawLon=Number(app?.dataset.lon),lat=Number.isFinite(rawLat)&&rawLat!==0?rawLat:fallback[0],lon=Number.isFinite(rawLon)&&rawLon!==0?rawLon:fallback[1];
-  let map=null,base=null,overlay=null,marker=null,labelLayer=null,labelLocations=[],currentKey='rain_rate',times=[],index=0,timer=null,token=0,disposed=false,themeObserver=null;
+  let map=null,base=null,overlay=null,labels=null,marker=null,currentKey='rain_rate',times=[],index=0,timer=null,token=0,disposed=false,themeObserver=null;
   const stop=()=>{if(timer){clearInterval(timer);timer=null}play.textContent='▶ Play';play.setAttribute('aria-pressed','false')};
   function formatTime(value,layer){const d=new Date(value);return layer.step>=1440?d.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'}):d.toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'})}
   function makeBomLayer(L,layer,timeValue){const Tile=L.TileLayer.extend({
@@ -154,31 +154,14 @@ function bindRadar(root){
     map.createPane('radarPane');map.getPane('radarPane').style.zIndex='350';
     map.createPane('placeLabels');map.getPane('placeLabels').style.zIndex='525';map.getPane('placeLabels').style.pointerEvents='none';
     base=L.tileLayer(STORM_RADAR.basemapLight,{maxZoom:13,maxNativeZoom:10,attribution:'© Bureau of Meteorology'}).addTo(map);base.bringToBack();
+    labels=L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}.png',{
+      subdomains:'abcd',pane:'placeLabels',maxZoom:20,maxNativeZoom:20,
+      attribution:'© OpenStreetMap contributors © CARTO'
+    }).addTo(map);
     marker=L.circleMarker([lat,lon],{radius:6,weight:3,fillOpacity:1}).addTo(map);
     marker.bindTooltip(app?.dataset.locationName||'Selected location',{direction:'top',permanent:true,offset:[0,-8],className:'radar-selected-label'});
-    labelLayer=L.layerGroup().addTo(map);
-    function paintPlaceLabels(){
-      if(disposed||!map||!labelLayer)return;
-      labelLayer.clearLayers();
-      const zoom=map.getZoom();if(zoom<6)return;
-      const bounds=map.getBounds().pad(.15),centre=map.getCenter(),currentPath=location.pathname.replace(/index\.html$/,''),limit=zoom>=11?120:zoom>=9?80:40;
-      const visible=labelLocations.filter(l=>{
-        const la=Number(l.lat),lo=Number(l.lon);
-        return Number.isFinite(la)&&Number.isFinite(lo)&&la!==0&&lo!==0&&bounds.contains([la,lo])&&l.url!==currentPath;
-      }).sort((a,b)=>{
-        const da=(Number(a.lat)-centre.lat)**2+(Number(a.lon)-centre.lng)**2;
-        const db=(Number(b.lat)-centre.lat)**2+(Number(b.lon)-centre.lng)**2;
-        return da-db||a.name.localeCompare(b.name);
-      }).slice(0,limit);
-      visible.forEach(l=>L.marker([Number(l.lat),Number(l.lon)],{
-        pane:'placeLabels',interactive:false,
-        icon:L.divIcon({className:'radar-place-label',html:`<span>${escapeHtml(l.name)}</span>`,iconSize:null,iconAnchor:[0,0]})
-      }).addTo(labelLayer));
-    }
-    map.on('moveend zoomend',paintPlaceLabels);
-    loadLocations().then(locations=>{if(disposed)return;labelLocations=locations;paintPlaceLabels()}).catch(()=>{});
     map.setView([lat,lon],8);
-    setTimeout(()=>{if(!disposed){map.invalidateSize();paintPlaceLabels()}},0);
+    setTimeout(()=>{if(!disposed)map.invalidateSize()},0);
     select(currentKey)
   }).catch(err=>{if(disposed)return;console.error(err);status.textContent='Interactive radar could not load. Check your connection and reload.';mapEl.innerHTML='<div class="radar-load-error">Radar map unavailable.</div>'});
   buttons.forEach(b=>b.addEventListener('click',()=>select(b.dataset.radarWmts)));play.addEventListener('click',()=>timer?stop():start());prev.addEventListener('click',()=>{stop();if(times.length){index=index<=0?times.length-1:index-1;paint()}});next.addEventListener('click',()=>{stop();if(times.length){index=index>=times.length-1?0:index+1;paint()}});scrub.addEventListener('input',()=>{stop();index=Number(scrub.value);paint()});
